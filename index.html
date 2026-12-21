@@ -708,6 +708,84 @@ body.on-pieces .foot-imp{display:block}
   #v-mvts .chip{flex:none}
   #v-mvts .toolbar .btn{flex:1 1 0;min-height:40px;font-size:13px;padding:0 10px}
 }
+
+/* =================== Version pro 3 =================== */
+.tab .ti{display:none}
+.sb-m{display:none}
+.t-warn{background:#fff3df;color:#8a5a00}
+@media (prefers-color-scheme:dark){ .t-warn{background:#3a2f17;color:#f2c46b} }
+.kpi.warn .v{color:#b5600f}
+.qty.low .q{color:#b5600f}
+.tord{display:flex;flex-direction:column;align-items:flex-end;text-align:right;margin-right:6px;white-space:nowrap}
+.tord small{color:var(--muted);font-size:12px}
+.tord b{font-size:13.5px;font-weight:700;color:var(--ink)}
+.fh-order{border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.fh-order.zero{background:var(--bad-soft);color:var(--bad)} .fh-order.low{background:#fff3df;color:#8a5a00}
+@media (prefers-color-scheme:dark){ .fh-order.low{background:#3a2f17;color:#f2c46b} }
+.fh-order span{font-size:13px;opacity:.85}
+.fh-stock b.low{color:#b5600f}
+.mtile:has(.st.none){opacity:.72}
+.fld small.hint{display:block;margin-top:4px;font-size:12px}
+
+/* barre latérale sur grand écran */
+@media (min-width:1180px){
+  body{padding-left:252px}
+  .topbar{position:fixed;left:0;top:0;bottom:0;width:252px;border-bottom:0;border-right:1px solid var(--line);overflow-y:auto;scrollbar-width:thin;z-index:12}
+  .topbar .in{flex-direction:column;align-items:stretch;flex-wrap:nowrap;max-width:none;min-height:100%;padding:24px 14px 16px;gap:6px}
+  .topbar .brand{height:auto!important;width:184px;margin:0 6px 2px;align-self:flex-start}
+  .topbar .brand-sep{display:none}
+  .topbar .brand-t{display:flex!important;flex-direction:column;margin:0 8px 14px;line-height:1.25}
+  .topbar .brand-t b{font-size:13px} .topbar .brand-t small{font-size:12px;color:var(--muted)}
+  .kbtn{order:1;flex:none!important;width:100%!important;height:42px;padding:0 10px 0 12px!important;justify-content:flex-start!important;margin:0 0 12px}
+  .kbtn .kt{display:block!important} .kbtn kbd{display:inline!important}
+  .topbar .tabs{order:2;flex:none;flex-direction:column;gap:2px;align-self:stretch;overflow:visible}
+  .topbar .tab{min-height:44px!important;padding:0 12px;border-radius:11px;display:flex;align-items:center;gap:12px;font-size:14.5px;box-shadow:none!important;color:var(--ink);font-weight:500;position:relative}
+  .topbar .tab:hover{background:var(--grey-soft)}
+  .topbar .tab .ti{display:block;color:var(--muted);flex:none}
+  .topbar .tab.on{background:var(--sky-soft);color:var(--navy);font-weight:700}
+  .topbar .tab.on .ti{color:var(--navy)}
+  .topbar .tab.on::before{content:"";position:absolute;left:-14px;top:9px;bottom:9px;width:4px;border-radius:0 4px 4px 0;background:var(--sky)}
+  .topbar .tab .n{display:inline-block!important;margin-left:auto}
+  .sb-m{order:3;display:flex;flex-direction:column;gap:1px;margin-top:18px}
+  .sb-h{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 12px 6px}
+  .sb-i{display:flex;align-items:center;gap:10px;border:0;background:none;border-radius:10px;padding:5px 12px;min-height:36px;cursor:pointer;color:var(--ink);font-size:13.5px;text-align:left}
+  .sb-i:hover{background:var(--grey-soft)} .sb-i.on{background:var(--sky-soft);font-weight:700}
+  .sb-i span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sb-i small{color:var(--muted);font-size:12px}
+  .sb-z{font-style:normal;font-size:11.5px;font-weight:700;background:var(--bad-soft);color:var(--bad);border-radius:20px;padding:1px 7px}
+  .topbar .status-line{order:4;margin-top:auto;padding:14px 12px 4px;border-top:1px solid var(--line)}
+  .topbar #who{order:5;display:block!important;padding:0 12px;font-size:12.5px}
+  .topbar #install-top{order:6;margin:8px 4px 0}
+  .topbar #logout{order:7;margin:8px 4px 0}
+  .cpt-r{top:24px}
+  .hero .in,.wrap{max-width:1240px}
+}
+@media (max-width:760px){
+  .kpis{grid-template-columns:1fr 1fr!important}
+  .kpis .kpi.ring{grid-column:auto!important;padding:12px!important;gap:8px}
+  .kpis .kpi.ring svg{width:50px;height:50px}
+  .kpis .kpi.ring .v2{font-size:14px}
+  .tord{display:none}
+}
+
+@media (min-width:1180px){
+  .sb-i .mb{width:26px!important;height:26px!important;min-width:26px;border-radius:7px;font-size:9.5px;flex:none}
+  .sb-i .mb img{width:100%;height:100%;object-fit:contain}
+  .kbtn kbd{display:none!important}
+  #v-pieces .search{flex:1 1 160px;min-width:150px}
+  #v-pieces select.f{flex:0 1 190px}
+}
+@media (min-width:1180px) and (max-width:1500px){
+  #p-add{width:44px;padding:0;justify-content:center;flex:none}
+  #p-add .fab-t{display:none}
+  #p-add .fab-i{font-size:22px;line-height:1}
+}
+#p-add .fab-i{font-weight:600}
+
+@media (min-width:1180px){
+  .mcols>nav{display:none}
+  .sb-i.empty{color:var(--muted)} .sb-i.empty .mb{opacity:.6}
+}
 </style>
 </head>
 <body>
@@ -715,13 +793,14 @@ body.on-pieces .foot-imp{display:block}
   <img class="brand" src="logo.png" alt="KITVIA — Le diagnostic vétérinaire en toute confiance">
   <span class="brand-sep" aria-hidden="true"></span><span class="brand-t"><b>Stock pièces</b><small>Atelier Fabien</small></span>
   <nav class="tabs" id="tabs" role="tablist" aria-label="Navigation">
-    <button class="tab" data-tab="dash">Accueil<span class="n" id="n-alert">0</span></button>
-    <button class="tab" data-tab="pieces">Pièces<span class="n" id="n-pieces">0</span></button>
-    <button class="tab" data-tab="machines">Machines<span class="n" id="n-machines">0</span></button>
-    <button class="tab" data-tab="comptoir">Comptoir</button>
-    <button class="tab" data-tab="mvts">Historique</button>
-    <button class="tab" data-tab="inv">Inventaire</button>
+    <button class="tab" data-tab="dash"><svg class="ti" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil<span class="n" id="n-alert">0</span></button>
+    <button class="tab" data-tab="pieces"><svg class="ti" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg>Pièces<span class="n" id="n-pieces">0</span></button>
+    <button class="tab" data-tab="machines"><svg class="ti" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Machines<span class="n" id="n-machines">0</span></button>
+    <button class="tab" data-tab="comptoir"><svg class="ti" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg>Comptoir</button>
+    <button class="tab" data-tab="mvts"><svg class="ti" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Historique</button>
+    <button class="tab" data-tab="inv"><svg class="ti" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 13l2 2 4-4"/></svg>Inventaire</button>
   </nav>
+  <div class="sb-m" id="sb-m" aria-label="Accès rapide aux machines"></div>
   <button class="kbtn" id="k-open" type="button" aria-label="Rechercher une pièce (Ctrl K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="kt">Rechercher une pièce…</span><kbd>Ctrl K</kbd></button>
   <div id="status" class="status-line" role="status">Connexion…</div>
   <span id="who" class="hint hide-m"></span>
@@ -775,11 +854,12 @@ body.on-pieces .foot-imp{display:block}
       <div class="chips" id="p-lvl" role="group" aria-label="Filtrer par état">
         <button class="chip on" data-l="">Tout</button>
         <button class="chip" data-l="ok">En stock</button>
+        <button class="chip" data-l="low">Stock bas</button>
         <button class="chip" data-l="zero">Rupture</button>
       </div>
       <button class="btn hide-m" id="p-csv">Copier CSV</button>
       <button class="btn hide-m" id="p-pdf">PDF</button>
-      <button class="btn primary w fab" id="p-add" aria-label="Nouvelle pièce"><span class="fab-i" aria-hidden="true">+</span><span class="fab-t">Nouvelle pièce</span></button>
+      <button class="btn primary w fab" id="p-add" aria-label="Nouvelle pièce" title="Nouvelle pièce"><span class="fab-i" aria-hidden="true">+</span><span class="fab-t">Nouvelle pièce</span></button>
     </div>
     <div class="card scroll"><table class="ptable">
       <thead><tr>
@@ -1054,10 +1134,10 @@ function askReason(p, delta){
   };
 }
 function setStatus(msg, kind){ const s=$("#status"); s.textContent=msg; s.classList.toggle("err",kind==="err"); s.classList.toggle("ok",kind==="ok"); s.classList.toggle("off",kind==="off"); const h=$("#sh-status"); if(h) h.textContent=msg; }
-function low(p){ return (+p.quantity||0)<=0 ? "zero" : "ok"; }
-const LVL = { ok:["En stock","t-ok"], zero:["Rupture","t-bad"] };
+function low(p){ const q=+p.quantity||0, m=+p.min||0; return q<=0 ? "zero" : (m>0 && q<=m) ? "low" : "ok"; }
+const LVL = { ok:["En stock","t-ok"], low:["Stock bas","t-warn"], zero:["Rupture","t-bad"] };
 function tag(p){ const l=LVL[low(p)]; return `<span class="tag ${l[1]}">${l[0]}</span>`; }
-function toOrder(p){ return 1; }
+function toOrder(p){ const q=+p.quantity||0, m=+p.min||0; return Math.max(1, (m>0?m*2:1)-q); }
 function fmtDate(ms){ const d=new Date(ms); return d.toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit",year:"2-digit"})+" "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}); }
 function fmtShort(ms){ const d=new Date(ms); return d.toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit"})+" "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}); }
 function cmp(a,b,k,d){ let x=a[k], y=b[k]; if(k==="quantity"){x=+x||0;y=+y||0; return (x-y)*d;} return norm(x).localeCompare(norm(y),"fr",{numeric:true})*d || norm(a.name).localeCompare(norm(b.name),"fr"); }
@@ -1080,40 +1160,42 @@ function dayLabel(ms){
 }
 function renderDash(){
   const total = pieces.reduce((s,p)=>s+(+p.quantity||0),0);
-  const zero = pieces.filter(p=>low(p)==="zero").length;
+  const zero = pieces.filter(p=>low(p)==="zero").length, lowN = pieces.filter(p=>low(p)==="low").length, al=zero+lowN;
   const week = mvts.filter(h=>h.at>=Date.now()-7*864e5).length;
   const n = pieces.length, pct = n?Math.round((n-zero)/n*100):0;
   const dash = Math.round(163.4*pct/100*10)/10;
   $("#hero-date").textContent = new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,c=>c.toUpperCase())+" · Atelier Fabien";
   $("#hero-sum").textContent = !loaded.pieces ? (loadErr?"":"Chargement du stock…") : !n ? "Aucune pièce pour l'instant." :
-    zero ? `${zero} pièce${zero>1?"s":""} en rupture. Les ${n-zero} autres références sont disponibles.` : "Toutes les pièces sont en stock.";
+    al ? [zero?`${zero} pièce${zero>1?"s":""} en rupture`:"", lowN?`${lowN} en stock bas`:""].filter(Boolean).join(" et ")+` · ${n-zero} références disponibles sur ${n}.` : "Toutes les pièces sont en stock.";
   $("#kpis").innerHTML = `
     <div class="kpi ring"><svg width="66" height="66" viewBox="0 0 64 64" role="img" aria-label="${pct} % des références disponibles">
       <circle cx="32" cy="32" r="26" fill="none" stroke="var(--sky-soft)" stroke-width="8"/>
       <circle cx="32" cy="32" r="26" fill="none" stroke="#76cbf4" stroke-width="8" stroke-linecap="round" stroke-dasharray="${dash} 163.4" transform="rotate(-90 32 32)"/>
       <text x="32" y="37" text-anchor="middle" font-family="Manrope, Inter, sans-serif" font-size="14" font-weight="800" fill="currentColor">${pct} %</text></svg>
       <span><span class="l">Disponibilité</span><span class="v2">${n-zero} / ${n} références</span></span></div>
-    <button class="kpi ${zero?"bad":""}" data-go="zero"><span class="l">Ruptures</span><span class="v">${zero}</span><span class="l">à réapprovisionner</span></button>
+    <button class="kpi ${zero?"bad":lowN?"warn":""}" data-go="${zero?"zero":"low"}"><span class="l">À réapprovisionner</span><span class="v">${al}</span><span class="l">${zero} rupture${zero>1?"s":""} · ${lowN} stock bas</span></button>
     <button class="kpi" data-go=""><span class="l">Pièces en stock</span><span class="v">${total}</span><span class="l">${n} références · ${devices().length} machines</span></button>
     <button class="kpi" data-go="mvts"><span class="l">Mouvements</span><span class="v">${week}</span><span class="l">sur les 7 derniers jours</span></button>`;
-  const nb=$("#n-alert"); nb.textContent=zero; nb.classList.toggle("bad",zero>0);
+  const nb=$("#n-alert"); nb.textContent=al; nb.classList.toggle("bad",al>0);
 
-  const todo = alerts().sort((a,b)=>cmp(a,b,"device",1));
+  const todo = alerts().sort((a,b)=>(low(a)==="zero"?0:1)-(low(b)==="zero"?0:1)||cmp(a,b,"device",1));
   if(!loaded.pieces) $("#d-todo").innerHTML=`<div class="empty">${loadErr||"Chargement du stock…"}</div>`;
-  else if(!todo.length) $("#d-todo").innerHTML=`<div class="ok-banner">${n?"Aucune pièce en rupture : rien à réapprovisionner.":"Aucune pièce pour l'instant. Ajoutez-en une ou importez un fichier JSON."}</div>`;
+  else if(!todo.length) $("#d-todo").innerHTML=`<div class="ok-banner">${n?"Rien à réapprovisionner : aucune rupture ni stock bas.":"Aucune pièce pour l'instant. Ajoutez-en une ou importez un fichier JSON."}</div>`;
   else $("#d-todo").innerHTML = todo.map(p=>`<div class="trow" data-id="${esc(p._id)}">
       ${badge(p.device,"lg")}
       <div class="t"><b>${esc(p.name)}</b><span><span class="mono">${esc(p.reference)}</span> · ${esc(p.device||"—")}${p.location?" · "+esc(p.location):""}</span></div>
-      <span class="tag t-bad">Rupture</span>
+      <span class="tord"><small>Stock ${+p.quantity||0}${+p.min?" / mini "+(+p.min):""}</small><b>À commander : ${toOrder(p)}</b></span>
+      ${tag(p)}
       <button class="btn primary sm w" data-a="inc1">+ Entrée</button>
     </div>`).join("");
 
-  $("#d-mach").innerHTML = devices().map(d=>{
-    const l=pieces.filter(p=>p.device===d), z=l.filter(p=>low(p)==="zero").length, w=l.length?Math.round((l.length-z)/l.length*100):0;
+  const devs=devices().map(d=>[d,pieces.filter(p=>p.device===d)]).sort((a,b)=>(b[1].length?1:0)-(a[1].length?1:0));
+  $("#d-mach").innerHTML = devs.map(([d,l])=>{
+    const z=l.filter(p=>low(p)!=="ok").length, w=l.length?Math.round((l.length-z)/l.length*100):0;
     return `<button class="mtile" data-m="${esc(d)}">
       <span class="mt">${badge(d)}<span><b>${esc(d)}</b><small>${l.length} référence${l.length>1?"s":""}</small></span></span>
       <span class="bar"><i style="width:${l.length?w:0}%;background:${mcol(d)}"></i></span>
-      <span class="st ${!l.length?"none":z?"bad":"ok"}">${!l.length?"Aucune pièce":z?z+" en rupture":"Tout en stock"}</span></button>`;}).join("");
+      <span class="st ${!l.length?"none":z?"bad":"ok"}">${!l.length?"Aucune pièce":z?z+" à réapprovisionner":"Tout en stock"}</span></button>`;}).join("");
 
   const since=Date.now()-30*864e5, recent=mvts.filter(h=>h.at>=since);
   const outBy={}; recent.forEach(h=>{ if(h.delta<0) outBy[h.pieceId]=(outBy[h.pieceId]||0)-h.delta; });
@@ -1153,7 +1235,7 @@ $("#d-mach").addEventListener("click", e=>{ const b=e.target.closest("[data-m]")
 document.addEventListener("click", e=>{ const b=e.target.closest("[data-goto]"); if(b) goTab(b.dataset.goto); });
 $("#hero-add").onclick=()=>openPiece(null);
 $("#d-hist").onclick=()=>goTab("mvts");
-$("#d-csv").onclick=()=>copyCsv(csv(alerts(),[["reference","Référence"],["name","Désignation"],["device","Appareil"],["location","Emplacement"],["quantity","Stock"]]));
+$("#d-csv").onclick=()=>copyCsv(csv(alerts(),[["reference","Référence"],["name","Désignation"],["device","Appareil"],["location","Emplacement"],["quantity","Stock"],["min","Stock mini"],[p=>toOrder(p),"À commander"]]));
 
 /* ---------- Pièces ---------- */
 function devices(){ return [...new Set([...pieces.map(p=>p.device).filter(Boolean), ...MACHINES_EN_PLUS])].sort((a,b)=>a==="Autres"?1:b==="Autres"?-1:a.localeCompare(b,"fr",{numeric:true})); }
@@ -1171,7 +1253,7 @@ function filteredPieces(){
 }
 function qtyCtl(p){
   const lv=low(p);
-  return `<div class="qty ${lv==="zero"?"zero":""}">
+  return `<div class="qty ${lv!=="ok"?lv:""}">
     <button class="w" data-a="dec" aria-label="Sortie de 1">−</button>
     <button class="q" data-a="mvt" title="Saisir un mouvement">${+p.quantity||0}</button>
     <button class="w" data-a="inc" aria-label="Entrée de 1">+</button>
@@ -1288,7 +1370,7 @@ function renderMachines(){
   $("#m-main [data-photo]").onclick=()=>openPhoto(curMachine);
   applyWrite();
 }
-$("#m-list").addEventListener("click", e=>{ const b=e.target.closest("[data-m]"); if(b){ curMachine=b.dataset.m; renderMachines(); } });
+$("#m-list").addEventListener("click", e=>{ const b=e.target.closest("[data-m]"); if(b){ curMachine=b.dataset.m; renderMachines(); renderSide(); } });
 $("#m-main").addEventListener("click", pieceAction);
 
 /* ---------- Comptoir ---------- */
@@ -1808,8 +1890,9 @@ function openPiece(p, presetDevice){
     <div class="fld"><label for="f-name">Désignation *</label><input id="f-name" name="name" required value="${esc(p.name)}"></div>
     <div class="grid2">
       <div class="fld"><label for="f-q">Quantité</label><input id="f-q" name="quantity" type="number" min="0" step="1" value="${+p.quantity||0}"></div>
-      <div class="fld"><label for="f-loc">Emplacement</label><input id="f-loc" name="location" placeholder="ex. Étagère B2" value="${esc(p.location||"")}"></div>
+      <div class="fld"><label for="f-min">Stock mini <span class="hint">(alerte)</span></label><input id="f-min" name="min" type="number" min="0" step="1" value="${+p.min||0}"><small class="hint">0 = alerte seulement en rupture</small></div>
     </div>
+    <div class="fld"><label for="f-loc">Emplacement</label><input id="f-loc" name="location" placeholder="ex. Étagère B2" value="${esc(p.location||"")}"></div>
     <div class="fld"><label for="f-note">Note</label><textarea id="f-note" name="note">${esc(p.note)}</textarea></div>
     <div class="mfoot">
       ${isNew?"":`<span class="left" id="del-zone"><button type="button" class="btn danger w" id="del">Supprimer</button></span>`}
@@ -1824,7 +1907,7 @@ function openPiece(p, presetDevice){
     e.preventDefault(); if(!db) return;
     const f=new FormData(e.target);
     const data={reference:f.get("reference").trim(), name:f.get("name").trim(), device:f.get("device").trim(),
-      quantity:Math.max(0,parseInt(f.get("quantity"))||0), note:f.get("note").trim(), location:f.get("location").trim(), family:p.family||"stock"};
+      quantity:Math.max(0,parseInt(f.get("quantity"))||0), min:Math.max(0,parseInt(f.get("min"))||0), note:f.get("note").trim(), location:f.get("location").trim(), family:p.family||"stock"};
     const dup = pieces.find(x=>x._id!==p._id && norm(x.reference)===norm(data.reference) && norm(x.device)===norm(data.device));
     if(dup && !confirmDup){ confirmDup=true; toast("Cette référence existe déjà pour cette machine. Cliquez à nouveau sur Enregistrer pour confirmer."); return; }
     confirmDup=false;
@@ -1925,7 +2008,7 @@ function goTab(t){
   document.querySelectorAll("#bnav button").forEach(b=>b.classList.toggle("on", b.dataset.go===t || (b.dataset.go==="more" && (t==="mvts"||t==="inv"))));
   window.scrollTo(0,0);
   try{ history.replaceState(null,"","#"+t); }catch{}
-  renderTab();
+  renderTab(); renderSide();
 }
 $("#tabs").addEventListener("click",e=>{ const b=e.target.closest(".tab"); if(b) goTab(b.dataset.tab); });
 window.addEventListener("hashchange",()=>{ const h=location.hash.slice(1); if(TABS.includes(h)) goTab(h); });
@@ -1941,7 +2024,14 @@ function refreshCounts(){
   $("#n-pieces").textContent=pieces.length;
   $("#n-machines").textContent=devices().length;
 }
-function renderAll(){ refreshCounts(); renderTab(); renderFiche(); }
+function renderSide(){
+  const el=$("#sb-m"); if(!el) return;
+  const devs=devices().map(d=>[d,pieces.filter(p=>p.device===d)]);
+  el.innerHTML = devs.length?`<div class="sb-h">Machines</div>`+devs.map(([d,l])=>{ const z=l.filter(p=>low(p)!=="ok").length;
+    return `<button type="button" class="sb-i ${l.length?"":"empty"} ${tab==="machines"&&curMachine===d?"on":""}" data-m="${esc(d)}">${badge(d,"xs")}<span>${esc(d)}</span>${z?`<i class="sb-z" title="${z} à réapprovisionner">${z}</i>`:`<small>${l.length}</small>`}</button>`; }).join(""):"";
+}
+$("#sb-m").addEventListener("click",e=>{ const b=e.target.closest("[data-m]"); if(b){ curMachine=b.dataset.m; goTab("machines"); } });
+function renderAll(){ refreshCounts(); renderTab(); renderFiche(); renderSide(); }
 function typingInComptoir(){ const a=document.activeElement; return tab==="comptoir" && a && a.tagName==="INPUT" && !!a.closest("#c-root"); }
 
 /* ---------- fiche pièce ---------- */
@@ -1967,9 +2057,11 @@ function renderFiche(){
     <div class="fh-ref"><span class="mono">${esc(p.reference)}</span><button class="lnk" data-f="copy">Copier</button><span style="flex:1"></span>${tag(p)}</div>
     <div class="fh-stock"><div><small>En stock</small><b class="${lv}">${q}</b></div>
       <button class="qbtn out w big" data-f="dec" aria-label="Sortie de 1">−</button><button class="qbtn in w big" data-f="inc" aria-label="Entrée de 1">+</button></div>
+    ${lv!=="ok"?`<div class="fh-order ${lv}"><b>À commander : ${toOrder(p)}</b><span>${lv==="zero"?"Pièce en rupture":"Sous le stock mini ("+(+p.min)+")"}</span></div>`:""}
     <button class="btn w fh-mv" data-f="mvt">Saisir plusieurs pièces d'un coup…</button>
     ${p.note?`<div class="pnote fh-note">${esc(p.note)}</div>`:""}
     <dl class="fh-dl"><dt>Machine</dt><dd>${esc(p.device||"—")}</dd><dt>Emplacement</dt><dd>${p.location?esc(p.location):'<span class="hint">À renseigner</span>'}</dd>
+      <dt>Stock mini</dt><dd>${+p.min||'<span class="hint">Non défini</span>'}</dd>
       <dt>Sorties sur 90 jours</dt><dd>${out90}</dd><dt>Dernière sortie</dt><dd>${lastOut?new Date(lastOut.at).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}):"—"}</dd></dl>
     <h3 class="lbl">Derniers mouvements</h3>
     <div class="fh-hist">${hist.length?hist.slice(0,12).map(h=>`<div class="fi"><span class="dl ${h.delta>0?"in":"out"}">${h.delta>0?"+":"−"}${Math.abs(h.delta)}</span><span class="t"><b>${esc(motifLabel(h))}${h.clientCode?" · "+esc(h.clientCode):""}</b><span>${fmtDate(h.at)} · reste ${h.qtyAfter}</span></span></div>`).join(""):`<p class="hint">Aucun mouvement enregistré pour cette pièce.</p>`}</div>

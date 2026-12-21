@@ -72,3 +72,7 @@ L'historique se filtre par motif et par code client. Après chaque mouvement, un
 
 Dans **Machines**, touchez la pastille de la machine (icône appareil photo) pour ajouter sa photo : elle remplace la pastille partout dans l'appli. Les photos sont réduites (192 px) et enregistrées dans Firestore, collection `machines` : la règle correspondante doit figurer dans les règles Firestore (voir `firestore.rules`).
 
+
+## Stock mini (alerte)
+
+Dans la fiche d'une pièce (bouton Modifier), le champ **Stock mini** déclenche l'alerte « Stock bas » dès que la quantité descend à ce niveau. La pièce apparaît alors dans « À réapprovisionner » avec une quantité conseillée à commander (de quoi revenir au double du stock mini). Avec 0, l'alerte ne se déclenche qu'en rupture.

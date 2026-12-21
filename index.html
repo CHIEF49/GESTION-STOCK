@@ -566,6 +566,226 @@ td{padding:10px 12px}
   .topbar .brand{height:42px}
   .mcols nav{top:64px}
 }
+
+/* =================== Version pro 2 =================== */
+.mb.xl2{width:56px;height:56px;border-radius:16px;font-size:16px}
+tbody tr[data-id], .pc, .trow, .fi[data-id], .mini{cursor:pointer}
+.ptable tbody tr[data-id]:hover{background:var(--sky-soft)}
+.pc:hover{border-color:var(--sky);box-shadow:var(--lift)}
+
+/* fiche pièce */
+.fiche-ov{position:fixed;inset:0;background:rgba(20,20,40,.35);z-index:18}
+.fiche{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:100%;background:var(--panel);z-index:19;box-shadow:-20px 0 60px rgba(20,20,40,.22);
+  overflow-y:auto;padding:18px 22px 24px;display:flex;flex-direction:column;gap:14px;transform:translateX(105%);transition:transform .2s ease}
+.fiche.on{transform:none}
+.fh-top{display:flex;justify-content:flex-end;margin-bottom:-8px}
+.fh-top .grab{display:none}
+.fh-x{font-size:24px;line-height:1;width:40px;height:40px}
+.fh-head{display:flex;align-items:center;gap:14px}
+.fh-head h2{margin:0;font-family:Manrope,Inter,sans-serif;font-size:21px;font-weight:800;line-height:1.25}
+.fh-ref{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fh-ref .mono{background:var(--bg);border-radius:8px;padding:4px 10px;font-size:13px}
+.fh-stock{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:18px;padding:14px 16px}
+.fh-stock>div{flex:1;display:flex;flex-direction:column}
+.fh-stock small{color:var(--muted);font-weight:500}
+.fh-stock b{font-family:Manrope,Inter,sans-serif;font-size:40px;font-weight:800;line-height:1.05}
+.fh-stock b.zero{color:var(--bad)}
+.qbtn.big{width:56px;height:56px;border-radius:15px;font-size:26px}
+.fh-mv{justify-content:center}
+.fh-note{align-self:stretch}
+.fh-dl{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;margin:0;font-size:14px}
+.fh-dl dt{color:var(--muted)} .fh-dl dd{margin:0;font-weight:600}
+.fh-hist .fi .t b{white-space:normal}
+.fh-foot{margin-top:auto;padding-top:6px}
+.fh-foot .btn{width:100%;justify-content:center}
+
+/* tableau de bord : consommation */
+.conso{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:14px 20px 18px}
+.conso h3{margin:0 0 6px}
+.crow{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:8px 6px;border-radius:12px;text-align:left;cursor:pointer;color:var(--ink)}
+.crow:hover{background:var(--grey-soft)}
+.crow .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.crow .t b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .t>span{font-size:12.5px;color:var(--muted)}
+.crow .bar{height:6px;border-radius:3px;background:var(--grey-soft);overflow:hidden;display:block}
+.crow .bar i{display:block;height:100%;border-radius:3px}
+.crow .cn{font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:16px;min-width:28px;text-align:right}
+.crow .chev{color:var(--muted);font-size:20px}
+.cc{font-size:12.5px;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:3px 8px;white-space:nowrap;cursor:pointer}
+.cc:hover{border-color:var(--navy)}
+span.cc{cursor:default}
+
+/* comptoir en deux temps */
+.cpt{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:24px;align-items:start}
+.cpt-l{display:flex;flex-direction:column;gap:12px;min-width:0}
+.cpt-l .search input{min-height:50px;font-size:15px}
+.cpt-r{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;position:sticky;top:96px;box-shadow:var(--lift)}
+.cpt-r .grab{display:none}
+.cp-h{display:flex;align-items:center;gap:12px}
+.cp-h .t{flex:1;min-width:0;display:flex;flex-direction:column}
+.cp-h .t b{font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:17px;line-height:1.25}
+.cp-h .t>span{font-size:12.5px;color:var(--muted)}
+.cp-x{font-size:22px;width:38px;height:38px}
+.cp-dir{border-radius:12px;padding:8px 12px;font-weight:600}
+.cp-dir.out{background:var(--bad-soft);color:var(--bad)} .cp-dir.in{background:var(--ok-soft);color:var(--ok)}
+.cp-dir b{font-family:Manrope,Inter,sans-serif;font-size:17px}
+.cpt-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;color:var(--muted);padding:40px 16px}
+.cpt-empty svg{color:var(--sky)}
+.cpt-empty b{color:var(--ink);font-size:16px}
+.cpt-scrim{display:none}
+
+/* historique */
+.hlist{display:flex;flex-direction:column;gap:18px}
+.hd{display:flex;align-items:baseline;gap:10px;margin:0 4px 8px}
+.hd b{font-family:Manrope,Inter,sans-serif;font-size:15px;font-weight:800}
+.hd span{font-size:12.5px;color:var(--muted)}
+.hrow{display:grid;grid-template-columns:52px 46px 28px minmax(0,1fr) auto 92px 70px;align-items:center;gap:12px;padding:10px 18px;border-top:1px solid var(--line)}
+.hrow:first-child{border-top:0}
+.hh{color:var(--muted)}
+.hrow .dl{width:40px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700}
+.hrow .dl.in,.fi .dl.in{background:var(--ok-soft);color:var(--ok)} .hrow .dl.out,.fi .dl.out{background:var(--bad-soft);color:var(--bad)}
+.hp{border:0;background:none;text-align:left;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;min-width:0;padding:0}
+.hp b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hp .mono{color:var(--muted);font-size:12px}
+.hp:hover b{text-decoration:underline}
+.hp:disabled{cursor:default} .hp:disabled:hover b{text-decoration:none}
+.mtag{font-size:12px;font-weight:700;border-radius:20px;padding:3px 10px;white-space:nowrap;justify-self:start}
+.m-maintenance{background:#e6effa;color:#245a9c} .m-reappro{background:var(--ok-soft);color:var(--ok)} .m-correction{background:#fff3df;color:#8a5a00} .m-old{background:var(--grey-soft);color:var(--muted)}
+@media (prefers-color-scheme:dark){ .m-maintenance{background:#1f2f52;color:#9cc3ff} .m-correction{background:#3a2f17;color:#f2c46b} }
+.ha{font-size:12.5px;color:var(--muted);text-align:right;white-space:nowrap}
+
+@media (max-width:760px){
+  /* fiche = volet qui monte du bas */
+  .fiche{top:auto;left:0;width:100%;max-height:88vh;border-radius:22px 22px 0 0;transform:translateY(105%);padding:8px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -20px 60px rgba(20,20,40,.25)}
+  .fiche.on{transform:none}
+  .fh-top{justify-content:space-between;align-items:center;margin:0}
+  .fh-top .grab{display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin-left:calc(50% - 20px)}
+  .fh-head h2{font-size:19px}
+  .fh-stock b{font-size:34px}
+
+  /* pièces : barre d'outils compacte + bouton flottant */
+  #v-pieces .toolbar{gap:8px}
+  #v-pieces .search{flex:1 1 100%}
+  #v-pieces select.f{flex:1 1 0;min-width:0}
+  #v-pieces .chips{flex-wrap:nowrap}
+  .fab{position:fixed;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:14;width:56px;height:56px;min-height:56px;border-radius:18px;padding:0;box-shadow:0 8px 22px rgba(51,50,90,.35)}
+  .fab .fab-t{display:none}
+  .fab .fab-i{font-size:28px;font-weight:600;line-height:1}
+  body:not(.on-pieces) .fab{display:none}
+
+  /* tableau de bord */
+  .conso{grid-template-columns:1fr;padding:10px 14px 14px;gap:14px}
+
+  /* comptoir : liste, puis volet de saisie */
+  .cpt{display:block}
+  .cpt-r{display:none}
+  .cpt-r.open{display:flex;position:fixed;left:0;right:0;top:auto;bottom:calc(64px + env(safe-area-inset-bottom));z-index:16;border-radius:22px 22px 0 0;max-height:calc(100vh - 140px);overflow-y:auto;padding:8px 16px 14px;box-shadow:0 -16px 40px rgba(20,20,40,.22);border:0}
+  .cpt-r .grab{display:block;width:40px;height:4px;border-radius:2px;background:var(--line);position:absolute;left:calc(50% - 20px);top:6px}
+  .cp-h{padding-top:10px}
+  .cpt-scrim{display:block;position:fixed;inset:0;background:rgba(20,20,40,.35);z-index:15}
+  .cpt-r .stepper button{width:56px;height:56px}
+  .cpt-r .stepper .v b{font-size:32px}
+
+  /* historique en cartes */
+  .hrow{grid-template-columns:40px 28px minmax(0,1fr) auto;grid-template-areas:"dl mb hp hh" "dl mb tag tag";row-gap:6px;padding:10px 12px;column-gap:10px}
+  .hrow .dl{grid-area:dl;width:40px}
+  .hrow .mb{grid-area:mb}
+  .hrow .hp{grid-area:hp}
+  .hrow .hh{grid-area:hh;font-size:12px}
+  .hrow .mtag{grid-area:tag;justify-self:start}
+  .hrow .cc,.hrow .cc-none,.hrow .ha{display:none}
+  .hrow .mtag + .cc{display:inline-block;grid-area:tag;justify-self:end}
+}
+
+.foot-imp{display:none}
+body.on-pieces .foot-imp{display:block}
+@media (max-width:760px){
+  body.on-pieces .foot-imp{display:none}
+  body.on-pieces .wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+  .ptable .nmw .mb{display:inline-flex}
+  #v-mvts .toolbar{gap:8px}
+  #v-mvts .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;flex:1 1 100%;margin:0 -12px;padding:0 12px}
+  #v-mvts .chip{flex:none}
+  #v-mvts .toolbar .btn{flex:1 1 0;min-height:40px;font-size:13px;padding:0 10px}
+}
+
+/* =================== Version pro 3 =================== */
+.tab .ti{display:none}
+.sb-m{display:none}
+.t-warn{background:#fff3df;color:#8a5a00}
+@media (prefers-color-scheme:dark){ .t-warn{background:#3a2f17;color:#f2c46b} }
+.kpi.warn .v{color:#b5600f}
+.qty.low .q{color:#b5600f}
+.tord{display:flex;flex-direction:column;align-items:flex-end;text-align:right;margin-right:6px;white-space:nowrap}
+.tord small{color:var(--muted);font-size:12px}
+.tord b{font-size:13.5px;font-weight:700;color:var(--ink)}
+.fh-order{border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.fh-order.zero{background:var(--bad-soft);color:var(--bad)} .fh-order.low{background:#fff3df;color:#8a5a00}
+@media (prefers-color-scheme:dark){ .fh-order.low{background:#3a2f17;color:#f2c46b} }
+.fh-order span{font-size:13px;opacity:.85}
+.fh-stock b.low{color:#b5600f}
+.mtile:has(.st.none){opacity:.72}
+.fld small.hint{display:block;margin-top:4px;font-size:12px}
+
+/* barre latérale sur grand écran */
+@media (min-width:1180px){
+  body{padding-left:252px}
+  .topbar{position:fixed;left:0;top:0;bottom:0;width:252px;border-bottom:0;border-right:1px solid var(--line);overflow-y:auto;scrollbar-width:thin;z-index:12}
+  .topbar .in{flex-direction:column;align-items:stretch;flex-wrap:nowrap;max-width:none;min-height:100%;padding:24px 14px 16px;gap:6px}
+  .topbar .brand{height:auto!important;width:184px;margin:0 6px 2px;align-self:flex-start}
+  .topbar .brand-sep{display:none}
+  .topbar .brand-t{display:flex!important;flex-direction:column;margin:0 8px 14px;line-height:1.25}
+  .topbar .brand-t b{font-size:13px} .topbar .brand-t small{font-size:12px;color:var(--muted)}
+  .kbtn{order:1;flex:none!important;width:100%!important;height:42px;padding:0 10px 0 12px!important;justify-content:flex-start!important;margin:0 0 12px}
+  .kbtn .kt{display:block!important} .kbtn kbd{display:inline!important}
+  .topbar .tabs{order:2;flex:none;flex-direction:column;gap:2px;align-self:stretch;overflow:visible}
+  .topbar .tab{min-height:44px!important;padding:0 12px;border-radius:11px;display:flex;align-items:center;gap:12px;font-size:14.5px;box-shadow:none!important;color:var(--ink);font-weight:500;position:relative}
+  .topbar .tab:hover{background:var(--grey-soft)}
+  .topbar .tab .ti{display:block;color:var(--muted);flex:none}
+  .topbar .tab.on{background:var(--sky-soft);color:var(--navy);font-weight:700}
+  .topbar .tab.on .ti{color:var(--navy)}
+  .topbar .tab.on::before{content:"";position:absolute;left:-14px;top:9px;bottom:9px;width:4px;border-radius:0 4px 4px 0;background:var(--sky)}
+  .topbar .tab .n{display:inline-block!important;margin-left:auto}
+  .sb-m{order:3;display:flex;flex-direction:column;gap:1px;margin-top:18px}
+  .sb-h{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 12px 6px}
+  .sb-i{display:flex;align-items:center;gap:10px;border:0;background:none;border-radius:10px;padding:5px 12px;min-height:36px;cursor:pointer;color:var(--ink);font-size:13.5px;text-align:left}
+  .sb-i:hover{background:var(--grey-soft)} .sb-i.on{background:var(--sky-soft);font-weight:700}
+  .sb-i span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sb-i small{color:var(--muted);font-size:12px}
+  .sb-z{font-style:normal;font-size:11.5px;font-weight:700;background:var(--bad-soft);color:var(--bad);border-radius:20px;padding:1px 7px}
+  .topbar .status-line{order:4;margin-top:auto;padding:14px 12px 4px;border-top:1px solid var(--line)}
+  .topbar #who{order:5;display:block!important;padding:0 12px;font-size:12.5px}
+  .topbar #install-top{order:6;margin:8px 4px 0}
+  .topbar #logout{order:7;margin:8px 4px 0}
+  .cpt-r{top:24px}
+  .hero .in,.wrap{max-width:1240px}
+}
+@media (max-width:760px){
+  .kpis{grid-template-columns:1fr 1fr!important}
+  .kpis .kpi.ring{grid-column:auto!important;padding:12px!important;gap:8px}
+  .kpis .kpi.ring svg{width:50px;height:50px}
+  .kpis .kpi.ring .v2{font-size:14px}
+  .tord{display:none}
+}
+
+@media (min-width:1180px){
+  .sb-i .mb{width:26px!important;height:26px!important;min-width:26px;border-radius:7px;font-size:9.5px;flex:none}
+  .sb-i .mb img{width:100%;height:100%;object-fit:contain}
+  .kbtn kbd{display:none!important}
+  #v-pieces .search{flex:1 1 160px;min-width:150px}
+  #v-pieces select.f{flex:0 1 190px}
+}
+@media (min-width:1180px) and (max-width:1500px){
+  #p-add{width:44px;padding:0;justify-content:center;flex:none}
+  #p-add .fab-t{display:none}
+  #p-add .fab-i{font-size:22px;line-height:1}
+}
+#p-add .fab-i{font-weight:600}
+
+@media (min-width:1180px){
+  .mcols>nav{display:none}
+  .sb-i.empty{color:var(--muted)} .sb-i.empty .mb{opacity:.6}
+}
 </style>
 </head>
 <body>
@@ -573,13 +793,14 @@ td{padding:10px 12px}
   <img class="brand" src="logo.png" alt="KITVIA — Le diagnostic vétérinaire en toute confiance">
   <span class="brand-sep" aria-hidden="true"></span><span class="brand-t"><b>Stock pièces</b><small>Atelier Fabien</small></span>
   <nav class="tabs" id="tabs" role="tablist" aria-label="Navigation">
-    <button class="tab" data-tab="dash">Accueil<span class="n" id="n-alert">0</span></button>
-    <button class="tab" data-tab="pieces">Pièces<span class="n" id="n-pieces">0</span></button>
-    <button class="tab" data-tab="machines">Machines<span class="n" id="n-machines">0</span></button>
-    <button class="tab" data-tab="comptoir">Comptoir</button>
-    <button class="tab" data-tab="mvts">Historique</button>
-    <button class="tab" data-tab="inv">Inventaire</button>
+    <button class="tab" data-tab="dash"><svg class="ti" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil<span class="n" id="n-alert">0</span></button>
+    <button class="tab" data-tab="pieces"><svg class="ti" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg>Pièces<span class="n" id="n-pieces">0</span></button>
+    <button class="tab" data-tab="machines"><svg class="ti" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Machines<span class="n" id="n-machines">0</span></button>
+    <button class="tab" data-tab="comptoir"><svg class="ti" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg>Comptoir</button>
+    <button class="tab" data-tab="mvts"><svg class="ti" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Historique</button>
+    <button class="tab" data-tab="inv"><svg class="ti" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 13l2 2 4-4"/></svg>Inventaire</button>
   </nav>
+  <div class="sb-m" id="sb-m" aria-label="Accès rapide aux machines"></div>
   <button class="kbtn" id="k-open" type="button" aria-label="Rechercher une pièce (Ctrl K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="kt">Rechercher une pièce…</span><kbd>Ctrl K</kbd></button>
   <div id="status" class="status-line" role="status">Connexion…</div>
   <span id="who" class="hint hide-m"></span>
@@ -608,6 +829,10 @@ td{padding:10px 12px}
           <div class="chead2"><h2 class="sec">Machines</h2><button class="lnk" type="button" data-goto="machines">Toutes les machines</button></div>
           <div class="mtiles" id="d-mach"></div>
         </div>
+        <div class="card">
+          <div class="chead"><h2 class="sec">Consommation</h2><span class="hint">30 derniers jours</span></div>
+          <div class="conso" id="d-conso"></div>
+        </div>
       </div>
       <div class="side card">
         <div class="chead"><h2 class="sec">Activité</h2><button class="lnk" type="button" id="d-hist">Historique</button></div>
@@ -629,11 +854,12 @@ td{padding:10px 12px}
       <div class="chips" id="p-lvl" role="group" aria-label="Filtrer par état">
         <button class="chip on" data-l="">Tout</button>
         <button class="chip" data-l="ok">En stock</button>
+        <button class="chip" data-l="low">Stock bas</button>
         <button class="chip" data-l="zero">Rupture</button>
       </div>
       <button class="btn hide-m" id="p-csv">Copier CSV</button>
-      <button class="btn" id="p-pdf">PDF</button>
-      <button class="btn primary w" id="p-add">+ Nouvelle pièce</button>
+      <button class="btn hide-m" id="p-pdf">PDF</button>
+      <button class="btn primary w fab" id="p-add" aria-label="Nouvelle pièce" title="Nouvelle pièce"><span class="fab-i" aria-hidden="true">+</span><span class="fab-t">Nouvelle pièce</span></button>
     </div>
     <div class="card scroll"><table class="ptable">
       <thead><tr>
@@ -706,15 +932,10 @@ td{padding:10px 12px}
         <button class="chip" data-r="reappro">Réapprovisionnement</button>
         <button class="chip" data-r="correction">Correction</button>
       </div>
+      <button class="btn" id="h-csv">Exporter CSV</button>
       <button class="btn primary" id="h-pdf">PDF du stock à une date</button>
     </div>
-    <div class="card scroll"><table>
-      <thead><tr>
-        <th class="nosort">Date</th><th class="nosort">Référence</th><th class="nosort">Désignation</th>
-        <th class="nosort">Mouvement</th><th class="nosort">Stock après</th><th class="nosort">Motif</th><th class="nosort">Code client</th>
-      </tr></thead>
-      <tbody id="h-body"></tbody>
-    </table></div>
+    <div id="h-list" class="hlist"></div>
     <p class="hint">Les 300 derniers mouvements sont affichés.</p>
   </section>
 
@@ -768,6 +989,8 @@ td{padding:10px 12px}
     <button class="it danger" data-s="logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>Se déconnecter</span></button>
   </div>
 </div>
+<div class="fiche-ov" id="fiche-ov" hidden></div>
+<aside class="fiche" id="fiche" role="dialog" aria-modal="true" aria-label="Fiche pièce" hidden></aside>
 <div class="pal-ov" id="pal" hidden>
   <div class="pal" role="dialog" aria-modal="true" aria-label="Recherche express">
     <label class="pal-in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
@@ -911,10 +1134,10 @@ function askReason(p, delta){
   };
 }
 function setStatus(msg, kind){ const s=$("#status"); s.textContent=msg; s.classList.toggle("err",kind==="err"); s.classList.toggle("ok",kind==="ok"); s.classList.toggle("off",kind==="off"); const h=$("#sh-status"); if(h) h.textContent=msg; }
-function low(p){ return (+p.quantity||0)<=0 ? "zero" : "ok"; }
-const LVL = { ok:["En stock","t-ok"], zero:["Rupture","t-bad"] };
+function low(p){ const q=+p.quantity||0, m=+p.min||0; return q<=0 ? "zero" : (m>0 && q<=m) ? "low" : "ok"; }
+const LVL = { ok:["En stock","t-ok"], low:["Stock bas","t-warn"], zero:["Rupture","t-bad"] };
 function tag(p){ const l=LVL[low(p)]; return `<span class="tag ${l[1]}">${l[0]}</span>`; }
-function toOrder(p){ return 1; }
+function toOrder(p){ const q=+p.quantity||0, m=+p.min||0; return Math.max(1, (m>0?m*2:1)-q); }
 function fmtDate(ms){ const d=new Date(ms); return d.toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit",year:"2-digit"})+" "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}); }
 function fmtShort(ms){ const d=new Date(ms); return d.toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit"})+" "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}); }
 function cmp(a,b,k,d){ let x=a[k], y=b[k]; if(k==="quantity"){x=+x||0;y=+y||0; return (x-y)*d;} return norm(x).localeCompare(norm(y),"fr",{numeric:true})*d || norm(a.name).localeCompare(norm(b.name),"fr"); }
@@ -937,46 +1160,57 @@ function dayLabel(ms){
 }
 function renderDash(){
   const total = pieces.reduce((s,p)=>s+(+p.quantity||0),0);
-  const zero = pieces.filter(p=>low(p)==="zero").length;
+  const zero = pieces.filter(p=>low(p)==="zero").length, lowN = pieces.filter(p=>low(p)==="low").length, al=zero+lowN;
   const week = mvts.filter(h=>h.at>=Date.now()-7*864e5).length;
   const n = pieces.length, pct = n?Math.round((n-zero)/n*100):0;
   const dash = Math.round(163.4*pct/100*10)/10;
   $("#hero-date").textContent = new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,c=>c.toUpperCase())+" · Atelier Fabien";
   $("#hero-sum").textContent = !loaded.pieces ? (loadErr?"":"Chargement du stock…") : !n ? "Aucune pièce pour l'instant." :
-    zero ? `${zero} pièce${zero>1?"s":""} en rupture. Les ${n-zero} autres références sont disponibles.` : "Toutes les pièces sont en stock.";
+    al ? [zero?`${zero} pièce${zero>1?"s":""} en rupture`:"", lowN?`${lowN} en stock bas`:""].filter(Boolean).join(" et ")+` · ${n-zero} références disponibles sur ${n}.` : "Toutes les pièces sont en stock.";
   $("#kpis").innerHTML = `
     <div class="kpi ring"><svg width="66" height="66" viewBox="0 0 64 64" role="img" aria-label="${pct} % des références disponibles">
       <circle cx="32" cy="32" r="26" fill="none" stroke="var(--sky-soft)" stroke-width="8"/>
       <circle cx="32" cy="32" r="26" fill="none" stroke="#76cbf4" stroke-width="8" stroke-linecap="round" stroke-dasharray="${dash} 163.4" transform="rotate(-90 32 32)"/>
       <text x="32" y="37" text-anchor="middle" font-family="Manrope, Inter, sans-serif" font-size="14" font-weight="800" fill="currentColor">${pct} %</text></svg>
       <span><span class="l">Disponibilité</span><span class="v2">${n-zero} / ${n} références</span></span></div>
-    <button class="kpi ${zero?"bad":""}" data-go="zero"><span class="l">Ruptures</span><span class="v">${zero}</span><span class="l">à réapprovisionner</span></button>
+    <button class="kpi ${zero?"bad":lowN?"warn":""}" data-go="${zero?"zero":"low"}"><span class="l">À réapprovisionner</span><span class="v">${al}</span><span class="l">${zero} rupture${zero>1?"s":""} · ${lowN} stock bas</span></button>
     <button class="kpi" data-go=""><span class="l">Pièces en stock</span><span class="v">${total}</span><span class="l">${n} références · ${devices().length} machines</span></button>
     <button class="kpi" data-go="mvts"><span class="l">Mouvements</span><span class="v">${week}</span><span class="l">sur les 7 derniers jours</span></button>`;
-  const nb=$("#n-alert"); nb.textContent=zero; nb.classList.toggle("bad",zero>0);
+  const nb=$("#n-alert"); nb.textContent=al; nb.classList.toggle("bad",al>0);
 
-  const todo = alerts().sort((a,b)=>cmp(a,b,"device",1));
+  const todo = alerts().sort((a,b)=>(low(a)==="zero"?0:1)-(low(b)==="zero"?0:1)||cmp(a,b,"device",1));
   if(!loaded.pieces) $("#d-todo").innerHTML=`<div class="empty">${loadErr||"Chargement du stock…"}</div>`;
-  else if(!todo.length) $("#d-todo").innerHTML=`<div class="ok-banner">${n?"Aucune pièce en rupture : rien à réapprovisionner.":"Aucune pièce pour l'instant. Ajoutez-en une ou importez un fichier JSON."}</div>`;
+  else if(!todo.length) $("#d-todo").innerHTML=`<div class="ok-banner">${n?"Rien à réapprovisionner : aucune rupture ni stock bas.":"Aucune pièce pour l'instant. Ajoutez-en une ou importez un fichier JSON."}</div>`;
   else $("#d-todo").innerHTML = todo.map(p=>`<div class="trow" data-id="${esc(p._id)}">
       ${badge(p.device,"lg")}
       <div class="t"><b>${esc(p.name)}</b><span><span class="mono">${esc(p.reference)}</span> · ${esc(p.device||"—")}${p.location?" · "+esc(p.location):""}</span></div>
-      <span class="tag t-bad">Rupture</span>
+      <span class="tord"><small>Stock ${+p.quantity||0}${+p.min?" / mini "+(+p.min):""}</small><b>À commander : ${toOrder(p)}</b></span>
+      ${tag(p)}
       <button class="btn primary sm w" data-a="inc1">+ Entrée</button>
     </div>`).join("");
 
-  $("#d-mach").innerHTML = devices().map(d=>{
-    const l=pieces.filter(p=>p.device===d), z=l.filter(p=>low(p)==="zero").length, w=l.length?Math.round((l.length-z)/l.length*100):0;
+  const devs=devices().map(d=>[d,pieces.filter(p=>p.device===d)]).sort((a,b)=>(b[1].length?1:0)-(a[1].length?1:0));
+  $("#d-mach").innerHTML = devs.map(([d,l])=>{
+    const z=l.filter(p=>low(p)!=="ok").length, w=l.length?Math.round((l.length-z)/l.length*100):0;
     return `<button class="mtile" data-m="${esc(d)}">
       <span class="mt">${badge(d)}<span><b>${esc(d)}</b><small>${l.length} référence${l.length>1?"s":""}</small></span></span>
       <span class="bar"><i style="width:${l.length?w:0}%;background:${mcol(d)}"></i></span>
-      <span class="st ${!l.length?"none":z?"bad":"ok"}">${!l.length?"Aucune pièce":z?z+" en rupture":"Tout en stock"}</span></button>`;}).join("");
+      <span class="st ${!l.length?"none":z?"bad":"ok"}">${!l.length?"Aucune pièce":z?z+" à réapprovisionner":"Tout en stock"}</span></button>`;}).join("");
+
+  const since=Date.now()-30*864e5, recent=mvts.filter(h=>h.at>=since);
+  const outBy={}; recent.forEach(h=>{ if(h.delta<0) outBy[h.pieceId]=(outBy[h.pieceId]||0)-h.delta; });
+  const topP=Object.entries(outBy).map(([id,n])=>[byId(id),n]).filter(x=>x[0]).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const maxP=topP.length?topP[0][1]:1;
+  const cl={}; recent.forEach(h=>{ if(raisonOf(h)==="maintenance"&&h.clientCode){ const c=cl[h.clientCode]||(cl[h.clientCode]={n:0,q:0}); c.n++; c.q+=Math.abs(h.delta); } });
+  const topC=Object.entries(cl).sort((a,b)=>b[1].q-a[1].q||b[1].n-a[1].n).slice(0,5);
+  $("#d-conso").innerHTML = `<div><h3 class="lbl">Pièces les plus sorties</h3>${topP.length?topP.map(([p,n])=>`<button class="crow" data-id="${esc(p._id)}">${badge(p.device,"sm")}<span class="t"><b>${esc(p.name)}</b><span class="bar"><i style="width:${Math.round(n/maxP*100)}%;background:${mcol(p.device)}"></i></span></span><span class="cn">${n}</span></button>`).join(""):`<p class="hint">Aucune sortie sur les 30 derniers jours.</p>`}</div>
+    <div><h3 class="lbl">Interventions par client</h3>${topC.length?topC.map(([c,v])=>`<button class="crow" data-code="${esc(c)}"><span class="cc mono">${esc(c)}</span><span class="t"><b>${v.n} intervention${v.n>1?"s":""}</b><span>${v.q} pièce${v.q>1?"s":""} utilisée${v.q>1?"s":""}</span></span><span class="chev" aria-hidden="true">›</span></button>`).join(""):`<p class="hint">Les sorties « Maintenance/Intervention » apparaîtront ici, regroupées par code client.</p>`}</div>`;
 
   const feed = mvts.slice(0,9); let last="";
   $("#d-feed").innerHTML = feed.length ? feed.map(h=>{
     const g=dayLabel(h.at), head=g!==last?`<div class="fg">${g}</div>`:""; last=g;
     const p=byId(h.pieceId);
-    return head+`<div class="fi"><span class="dl ${h.delta>0?"in":"out"}">${h.delta>0?"+":"−"}${Math.abs(h.delta)}</span>
+    return head+`<div class="fi" ${p?`data-id="${esc(p._id)}"`:""}><span class="dl ${h.delta>0?"in":"out"}">${h.delta>0?"+":"−"}${Math.abs(h.delta)}</span>
       <span class="t"><b>${esc(h.name)}</b><span>${p?`<i class="dot" style="background:${mcol(p.device)}"></i>`:""}${esc(h.motif||(h.delta>0?"Entrée":"Sortie"))}</span></span>
       <span class="when">${g==="Aujourd'hui"||g==="Hier"?new Date(h.at).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}):new Date(h.at).toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}</span></div>`;}).join("")
     : `<div class="empty">Aucun mouvement enregistré pour l'instant.</div>`;
@@ -989,14 +1223,19 @@ $("#kpis").addEventListener("click", e=>{
   setLvl(g); goTab("pieces");
 });
 $("#d-todo").addEventListener("click", e=>{
-  const b=e.target.closest("[data-a]"); if(!b) return;
-  const p=byId(b.closest("[data-id]").dataset.id); if(p) askReason(p, 1);
+  const host=e.target.closest("[data-id]"); if(!host) return; const p=byId(host.dataset.id); if(!p) return;
+  if(e.target.closest("[data-a]")) askReason(p, 1); else openFiche(p);
+});
+$("#d-feed").addEventListener("click", e=>{ const h=e.target.closest("[data-id]"); const p=h&&byId(h.dataset.id); if(p) openFiche(p); });
+$("#d-conso").addEventListener("click", e=>{
+  const c=e.target.closest("[data-code]"); if(c){ $("#h-q").value=c.dataset.code; goTab("mvts"); return; }
+  const h=e.target.closest("[data-id]"); const p=h&&byId(h.dataset.id); if(p) openFiche(p);
 });
 $("#d-mach").addEventListener("click", e=>{ const b=e.target.closest("[data-m]"); if(b){ curMachine=b.dataset.m; goTab("machines"); } });
 document.addEventListener("click", e=>{ const b=e.target.closest("[data-goto]"); if(b) goTab(b.dataset.goto); });
 $("#hero-add").onclick=()=>openPiece(null);
 $("#d-hist").onclick=()=>goTab("mvts");
-$("#d-csv").onclick=()=>copyCsv(csv(alerts(),[["reference","Référence"],["name","Désignation"],["device","Appareil"],["location","Emplacement"],["quantity","Stock"]]));
+$("#d-csv").onclick=()=>copyCsv(csv(alerts(),[["reference","Référence"],["name","Désignation"],["device","Appareil"],["location","Emplacement"],["quantity","Stock"],["min","Stock mini"],[p=>toOrder(p),"À commander"]]));
 
 /* ---------- Pièces ---------- */
 function devices(){ return [...new Set([...pieces.map(p=>p.device).filter(Boolean), ...MACHINES_EN_PLUS])].sort((a,b)=>a==="Autres"?1:b==="Autres"?-1:a.localeCompare(b,"fr",{numeric:true})); }
@@ -1014,7 +1253,7 @@ function filteredPieces(){
 }
 function qtyCtl(p){
   const lv=low(p);
-  return `<div class="qty ${lv==="zero"?"zero":""}">
+  return `<div class="qty ${lv!=="ok"?lv:""}">
     <button class="w" data-a="dec" aria-label="Sortie de 1">−</button>
     <button class="q" data-a="mvt" title="Saisir un mouvement">${+p.quantity||0}</button>
     <button class="w" data-a="inc" aria-label="Entrée de 1">+</button>
@@ -1039,9 +1278,10 @@ function renderPieces(){
   applyWrite();
 }
 function pieceAction(e){
-  const b=e.target.closest("[data-a]"); if(!b) return;
-  const host=b.closest("[data-id]"); if(!host) return;
+  const host=e.target.closest("[data-id]"); if(!host) return;
   const p=byId(host.dataset.id); if(!p) return;
+  const b=e.target.closest("[data-a]");
+  if(!b){ if(e.target.closest("button,a,input,select,textarea")) return; return openFiche(p); }
   const a=b.dataset.a;
   if(a==="inc") askReason(p, 1);
   else if(a==="dec") askReason(p, -1);
@@ -1130,13 +1370,13 @@ function renderMachines(){
   $("#m-main [data-photo]").onclick=()=>openPhoto(curMachine);
   applyWrite();
 }
-$("#m-list").addEventListener("click", e=>{ const b=e.target.closest("[data-m]"); if(b){ curMachine=b.dataset.m; renderMachines(); } });
+$("#m-list").addEventListener("click", e=>{ const b=e.target.closest("[data-m]"); if(b){ curMachine=b.dataset.m; renderMachines(); renderSide(); } });
 $("#m-main").addEventListener("click", pieceAction);
 
 /* ---------- Comptoir ---------- */
-function recentPieces(){
-  const seen=new Set(), out=[];
-  for(const h of mvts){ if(seen.has(h.pieceId)) continue; seen.add(h.pieceId); const p=byId(h.pieceId); if(p) out.push(p); if(out.length>=5) break; }
+function recentPieces(n){
+  n=n||5; const seen=new Set(), out=[];
+  for(const h of mvts){ if(seen.has(h.pieceId)) continue; seen.add(h.pieceId); const p=byId(h.pieceId); if(p) out.push(p); if(out.length>=n) break; }
   return out;
 }
 function renderComptoir(focusSearch){
@@ -1144,44 +1384,57 @@ function renderComptoir(focusSearch){
   if(!loaded.pieces){ root.innerHTML=`<div class="empty">${loadErr||"Chargement du stock…"}</div>`; return; }
   if(!pieces.length){ root.innerHTML=`<div class="empty">Aucune pièce pour l'instant. Ajoutez-en une dans l'onglet Pièces.</div>`; return; }
   const q=norm(cpt.q);
-  const list = q ? pieces.filter(p=>norm(p.reference+" "+p.name+" "+p.device+" "+(p.location||"")).includes(q)).slice(0,8) : recentPieces();
-  let sel = cpt.sel && byId(cpt.sel);
-  if(!sel && list.length) { sel=list[0]; cpt.sel=sel._id; }
+  const list = q ? pieces.filter(p=>norm(p.reference+" "+p.name+" "+p.device+" "+(p.location||"")+" "+(p.note||"")).includes(q)).slice(0,14) : recentPieces(8);
+  const sel = cpt.sel && byId(cpt.sel);
+  if(cpt.sel && !sel) cpt.sel=null;
   const avail = sel ? (+sel.quantity||0) : 0;
   const after = sel ? (cpt.dir<0 ? Math.max(0,avail-cpt.n) : avail+cpt.n) : 0;
   root.innerHTML = `
-    <div class="search">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <label class="sr" for="c-q">Rechercher une pièce</label>
-      <input id="c-q" type="search" placeholder="Taper une référence ou une désignation" value="${esc(cpt.q)}" style="min-height:48px">
-    </div>
-    <div class="lbl">${q?"Résultats":"Pièces utilisées récemment"}</div>
-    <div class="plist">${list.length?list.map(p=>{const lv=low(p);return `<button class="pick ${sel&&p._id===sel._id?"on":""}" data-p="${esc(p._id)}">
-        ${badge(p.device)}<span class="t"><b>${esc(p.name)}</b><span class="mono" style="color:var(--muted)">${esc(p.reference)}${p.location?" · "+esc(p.location):""}${p.device?" · "+esc(p.device):""}</span></span>
-        <span class="qv ${lv}">${+p.quantity||0}</span></button>`;}).join(""):`<div class="hint">${q?"Aucune pièce ne correspond.":"Aucun mouvement récent : cherchez une pièce ci-dessus."}</div>`}</div>
-    ${sel?`
+  <div class="cpt-l">
     <div class="bigseg" role="group" aria-label="Type de mouvement">
       <button class="out ${cpt.dir<0?"on":""}" data-dir="-1">Sortie −</button>
       <button class="in ${cpt.dir>0?"on":""}" data-dir="1">Entrée +</button>
     </div>
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <label class="sr" for="c-q">Rechercher une pièce</label>
+      <input id="c-q" type="search" placeholder="Référence, désignation, machine…" value="${esc(cpt.q)}" autocomplete="off">
+    </div>
+    <div class="lbl">${q?`Résultats (${list.length})`:"Pièces utilisées récemment"}</div>
+    <div class="plist">${list.length?list.map(p=>{const lv=low(p);return `<button class="pick ${sel&&p._id===sel._id?"on":""}" data-p="${esc(p._id)}">
+        ${badge(p.device)}<span class="t"><b>${esc(p.name)}</b><span class="mono" style="color:var(--muted)">${esc(p.reference)}${p.device?" · "+esc(p.device):""}${p.location?" · "+esc(p.location):""}</span></span>
+        <span class="qv ${lv}">${+p.quantity||0}</span></button>`;}).join(""):`<div class="hint">${q?"Aucune pièce ne correspond.":"Aucun mouvement récent : cherchez une pièce ci-dessus."}</div>`}</div>
+  </div>
+  ${sel?`<div class="cpt-scrim" data-close="1"></div>`:""}
+  <div class="cpt-r ${sel?"open":""}" ${sel?'role="dialog" aria-label="Saisie du mouvement"':""}>
+    ${sel?`
+    <div class="cp-h"><span class="grab" aria-hidden="true"></span>${badge(sel.device,"lg")}
+      <div class="t"><b>${esc(sel.name)}</b><span class="mono">${esc(sel.reference)}${sel.device?" · "+esc(sel.device):""}</span></div>
+      <button class="rowbtn cp-x" data-close="1" aria-label="Fermer">×</button></div>
+    <div class="cp-dir ${cpt.dir<0?"out":"in"}">${cpt.dir<0?"Sortie":"Entrée"} · stock ${avail} → <b>${after}</b></div>
     <div class="stepper">
       <button data-n="-1" aria-label="Diminuer">−</button>
-      <div class="v"><b>${cpt.n}</b><span class="hint">reste ${after} après validation</span></div>
+      <div class="v"><b>${cpt.n}</b><span class="hint">pièce${cpt.n>1?"s":""}</span></div>
       <button data-n="1" aria-label="Augmenter">+</button>
     </div>
     <div class="lbl">Motif</div>
     <div id="c-reason">${reasonBlock(cpt.r, cpt.code||lastCode, cpt.dir)}</div>
-    <div class="cpt-go"><button class="btn primary big w ${cpt.dir>0?"go-in":""}" id="c-ok">Valider ${cpt.dir<0?"la sortie":"l'entrée"} de ${cpt.n}</button></div>`:""}`;
+    <button class="btn primary big w ${cpt.dir>0?"go-in":""}" id="c-ok">Valider ${cpt.dir<0?"la sortie":"l'entrée"} de ${cpt.n}</button>`
+    :`<div class="cpt-empty"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg><b>Choisissez une pièce</b><span>Touchez une pièce dans la liste pour saisir ${cpt.dir<0?"une sortie":"une entrée"}.</span></div>`}
+  </div>`;
   applyWrite();
+  document.body.classList.toggle("cpt-open", !!sel);
   if(sel){ if(!cpt.code && lastCode) cpt.code=lastCode; wireReason($("#c-reason"), cpt, null); }
   if(focusSearch){ const i=$("#c-q"); i.focus(); i.setSelectionRange(i.value.length,i.value.length); }
 }
 $("#c-root").addEventListener("input", e=>{
   if(e.target.id==="c-q"){ cpt.q=e.target.value; cpt.sel=null; renderComptoir(true); }
 });
+function isPhone(){ return window.matchMedia("(max-width:760px)").matches; }
 $("#c-root").addEventListener("click", async e=>{
+  if(e.target.closest("[data-close]")){ cpt.sel=null; return renderComptoir(); }
   const t=e.target.closest("button"); if(!t) return;
-  if(t.dataset.p){ cpt.sel=t.dataset.p; cpt.n=1; return renderComptoir(); }
+  if(t.dataset.p){ cpt.sel = cpt.sel===t.dataset.p && !isPhone() ? cpt.sel : t.dataset.p; cpt.n=1; return renderComptoir(); }
   if(t.dataset.dir){ cpt.dir=+t.dataset.dir; cpt.r=defaultReason(cpt.dir); return renderComptoir(); }
   if(t.dataset.n){ cpt.n=Math.max(1,cpt.n+(+t.dataset.n)); return renderComptoir(); }
   if(t.id==="c-ok"){
@@ -1191,7 +1444,7 @@ $("#c-root").addEventListener("click", async e=>{
     if(cpt.dir<0 && cpt.n>avail) return toast(`Stock insuffisant (${avail} disponible).`);
     const err=reasonError(cpt); if(err){ toast(err); const i=$("#r-code"); if(i&&cpt.r==="maintenance") i.focus(); return; }
     const n=cpt.n, dir=cpt.dir;
-    if(move(p, dir*n, {r:cpt.r, code:cpt.code})){ cpt.n=1; renderComptoir(); }
+    if(move(p, dir*n, {r:cpt.r, code:cpt.code})){ cpt.n=1; if(isPhone()) cpt.sel=null; renderComptoir(); }
   }
 });
 
@@ -1199,14 +1452,45 @@ $("#c-root").addEventListener("click", async e=>{
 let hR="";
 $("#h-r").addEventListener("click",e=>{ const c=e.target.closest(".chip"); if(!c) return; hR=c.dataset.r; document.querySelectorAll("#h-r .chip").forEach(x=>x.classList.toggle("on",x===c)); renderHist(); });
 function raisonOf(h){ if(h.raison) return h.raison; const m=norm(h.motif||""); return m.startsWith("maintenance")?"maintenance":m.startsWith("reappro")?"reappro":m.startsWith("correction")?"correction":""; }
-function renderHist(){
+function histList(){
   const q=norm($("#h-q").value);
-  const list=mvts.filter(h=>(!hR||raisonOf(h)===hR) && (!q||norm(h.reference+" "+h.name+" "+h.motif+" "+(h.clientCode||"")).includes(q)));
-  $("#h-body").innerHTML = list.length ? list.map(h=>`<tr>
-    <td class="mono">${fmtDate(h.at)}</td><td class="mono">${esc(h.reference)}</td><td>${esc(h.name)}</td>
-    <td class="${h.delta>0?"plus":"minus"}">${h.delta>0?"+":"−"}${Math.abs(h.delta)}</td><td>${h.qtyAfter}</td><td class="note">${esc(h.motif)}</td><td class="mono">${esc(h.clientCode||"")}</td>
-  </tr>`).join("") : `<tr><td colspan="7" class="empty">Aucun mouvement enregistré pour l'instant. Chaque entrée ou sortie de stock apparaîtra ici.</td></tr>`;
+  return mvts.filter(h=>(!hR||raisonOf(h)===hR) && (!q||norm(h.reference+" "+h.name+" "+h.motif+" "+(h.clientCode||"")).includes(q)));
 }
+function motifLabel(h){ const r=raisonOf(h); return r==="maintenance"?"Maintenance/Intervention":(h.motif||(h.delta>0?"Entrée":"Sortie")); }
+function renderHist(){
+  const list=histList();
+  if(!list.length){ $("#h-list").innerHTML=`<div class="card empty">${mvts.length?"Aucun mouvement ne correspond à ces filtres.":"Aucun mouvement enregistré pour l'instant. Chaque entrée ou sortie de stock apparaîtra ici."}</div>`; return; }
+  const groups=[]; let cur=null;
+  for(const h of list){
+    const day=new Date(h.at).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+    if(!cur||cur.day!==day){ cur={day,items:[]}; groups.push(cur); }
+    cur.items.push(h);
+  }
+  $("#h-list").innerHTML = groups.map(g=>`<div class="hday"><div class="hd"><b>${g.day.replace(/^./,c=>c.toUpperCase())}</b><span>${g.items.length} mouvement${g.items.length>1?"s":""}</span></div>
+    <div class="card">${g.items.map(h=>{ const p=byId(h.pieceId), r=raisonOf(h);
+      return `<div class="hrow">
+        <span class="hh mono">${new Date(h.at).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}</span>
+        <span class="dl ${h.delta>0?"in":"out"}">${h.delta>0?"+":"−"}${Math.abs(h.delta)}</span>
+        ${badge(p?p.device:"","sm")}
+        <button type="button" class="hp" ${p?`data-pid="${esc(p._id)}"`:"disabled"}><b>${esc(h.name)}</b><span class="mono">${esc(h.reference)}</span></button>
+        <span class="mtag m-${r||"old"}">${esc(motifLabel(h))}</span>
+        ${h.clientCode?`<button type="button" class="cc mono" data-code="${esc(h.clientCode)}" title="Voir tous les mouvements de ce client">${esc(h.clientCode)}</button>`:`<span class="cc-none"></span>`}
+        <span class="ha">reste ${h.qtyAfter}</span>
+      </div>`;}).join("")}</div></div>`).join("");
+}
+$("#h-list").addEventListener("click",e=>{
+  const c=e.target.closest("[data-code]"); if(c){ $("#h-q").value=c.dataset.code; renderHist(); window.scrollTo({top:0,behavior:"smooth"}); return; }
+  const b=e.target.closest("[data-pid]"); const p=b&&byId(b.dataset.pid); if(p) openFiche(p);
+});
+function downloadCsv(name, text){
+  const blob=new Blob(["\ufeff"+text],{type:"text/csv;charset=utf-8"}), a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },500);
+}
+$("#h-csv").onclick=()=>{
+  const list=histList(); if(!list.length) return toast("Aucun mouvement à exporter.");
+  downloadCsv("historique-stock-"+new Date().toISOString().slice(0,10)+".csv", csv(list,[[h=>fmtDate(h.at),"Date"],["reference","Référence"],["name","Désignation"],["delta","Mouvement"],["qtyAfter","Stock après"],[h=>motifLabel(h),"Motif"],["clientCode","Code client"]]));
+  toast(list.length+" mouvements exportés.");
+};
 
 /* ---------- PDF : état du stock à une date ---------- */
 function loadScript(src){
@@ -1606,8 +1890,9 @@ function openPiece(p, presetDevice){
     <div class="fld"><label for="f-name">Désignation *</label><input id="f-name" name="name" required value="${esc(p.name)}"></div>
     <div class="grid2">
       <div class="fld"><label for="f-q">Quantité</label><input id="f-q" name="quantity" type="number" min="0" step="1" value="${+p.quantity||0}"></div>
-      <div class="fld"><label for="f-loc">Emplacement</label><input id="f-loc" name="location" placeholder="ex. Étagère B2" value="${esc(p.location||"")}"></div>
+      <div class="fld"><label for="f-min">Stock mini <span class="hint">(alerte)</span></label><input id="f-min" name="min" type="number" min="0" step="1" value="${+p.min||0}"><small class="hint">0 = alerte seulement en rupture</small></div>
     </div>
+    <div class="fld"><label for="f-loc">Emplacement</label><input id="f-loc" name="location" placeholder="ex. Étagère B2" value="${esc(p.location||"")}"></div>
     <div class="fld"><label for="f-note">Note</label><textarea id="f-note" name="note">${esc(p.note)}</textarea></div>
     <div class="mfoot">
       ${isNew?"":`<span class="left" id="del-zone"><button type="button" class="btn danger w" id="del">Supprimer</button></span>`}
@@ -1622,7 +1907,7 @@ function openPiece(p, presetDevice){
     e.preventDefault(); if(!db) return;
     const f=new FormData(e.target);
     const data={reference:f.get("reference").trim(), name:f.get("name").trim(), device:f.get("device").trim(),
-      quantity:Math.max(0,parseInt(f.get("quantity"))||0), note:f.get("note").trim(), location:f.get("location").trim(), family:p.family||"stock"};
+      quantity:Math.max(0,parseInt(f.get("quantity"))||0), min:Math.max(0,parseInt(f.get("min"))||0), note:f.get("note").trim(), location:f.get("location").trim(), family:p.family||"stock"};
     const dup = pieces.find(x=>x._id!==p._id && norm(x.reference)===norm(data.reference) && norm(x.device)===norm(data.device));
     if(dup && !confirmDup){ confirmDup=true; toast("Cette référence existe déjà pour cette machine. Cliquez à nouveau sur Enregistrer pour confirmer."); return; }
     confirmDup=false;
@@ -1718,10 +2003,12 @@ function goTab(t){
   document.querySelectorAll(".tab").forEach(b=>{ const on=b.dataset.tab===t; b.classList.toggle("on",on); b.setAttribute("aria-selected",on); if(on){ const bar=$("#tabs"); bar.scrollLeft = b.offsetLeft - (bar.clientWidth - b.offsetWidth)/2; } });
   TABS.forEach(v=>$("#v-"+v).hidden = v!==t);
   $("#hero").hidden = t!=="dash"; document.body.classList.toggle("on-dash", t==="dash");
+  document.body.classList.toggle("on-pieces", t==="pieces");
+  if(t!=="comptoir") document.body.classList.remove("cpt-open");
   document.querySelectorAll("#bnav button").forEach(b=>b.classList.toggle("on", b.dataset.go===t || (b.dataset.go==="more" && (t==="mvts"||t==="inv"))));
   window.scrollTo(0,0);
   try{ history.replaceState(null,"","#"+t); }catch{}
-  renderTab();
+  renderTab(); renderSide();
 }
 $("#tabs").addEventListener("click",e=>{ const b=e.target.closest(".tab"); if(b) goTab(b.dataset.tab); });
 window.addEventListener("hashchange",()=>{ const h=location.hash.slice(1); if(TABS.includes(h)) goTab(h); });
@@ -1737,8 +2024,58 @@ function refreshCounts(){
   $("#n-pieces").textContent=pieces.length;
   $("#n-machines").textContent=devices().length;
 }
-function renderAll(){ refreshCounts(); renderTab(); }
+function renderSide(){
+  const el=$("#sb-m"); if(!el) return;
+  const devs=devices().map(d=>[d,pieces.filter(p=>p.device===d)]);
+  el.innerHTML = devs.length?`<div class="sb-h">Machines</div>`+devs.map(([d,l])=>{ const z=l.filter(p=>low(p)!=="ok").length;
+    return `<button type="button" class="sb-i ${l.length?"":"empty"} ${tab==="machines"&&curMachine===d?"on":""}" data-m="${esc(d)}">${badge(d,"xs")}<span>${esc(d)}</span>${z?`<i class="sb-z" title="${z} à réapprovisionner">${z}</i>`:`<small>${l.length}</small>`}</button>`; }).join(""):"";
+}
+$("#sb-m").addEventListener("click",e=>{ const b=e.target.closest("[data-m]"); if(b){ curMachine=b.dataset.m; goTab("machines"); } });
+function renderAll(){ refreshCounts(); renderTab(); renderFiche(); renderSide(); }
 function typingInComptoir(){ const a=document.activeElement; return tab==="comptoir" && a && a.tagName==="INPUT" && !!a.closest("#c-root"); }
+
+/* ---------- fiche pièce ---------- */
+let ficheId=null;
+function openFiche(p){
+  ficheId=p._id; renderFiche();
+  const f=$("#fiche"); f.hidden=false; $("#fiche-ov").hidden=false; document.body.classList.add("fiche-on");
+  requestAnimationFrame(()=>f.classList.add("on"));
+  setTimeout(()=>{ const x=f.querySelector(".fh-x"); x&&x.focus({preventScroll:true}); },60);
+}
+function closeFiche(){
+  ficheId=null; const f=$("#fiche"); f.classList.remove("on"); $("#fiche-ov").hidden=true; document.body.classList.remove("fiche-on");
+  setTimeout(()=>{ if(!ficheId) f.hidden=true; },220);
+}
+function renderFiche(){
+  if(!ficheId) return; const p=byId(ficheId); if(!p){ closeFiche(); return; }
+  const q=+p.quantity||0, lv=low(p), hist=mvts.filter(h=>h.pieceId===p._id);
+  const out90=hist.filter(h=>h.delta<0&&h.at>=Date.now()-90*864e5).reduce((s,h)=>s-h.delta,0);
+  const lastOut=hist.find(h=>h.delta<0);
+  $("#fiche").innerHTML=`
+    <div class="fh-top"><span class="grab" aria-hidden="true"></span><button class="rowbtn fh-x" data-f="close" aria-label="Fermer la fiche">×</button></div>
+    <div class="fh-head">${badge(p.device,"xl2")}<div><span class="hint">${esc(p.device||"Sans machine")}</span><h2>${esc(p.name)}</h2></div></div>
+    <div class="fh-ref"><span class="mono">${esc(p.reference)}</span><button class="lnk" data-f="copy">Copier</button><span style="flex:1"></span>${tag(p)}</div>
+    <div class="fh-stock"><div><small>En stock</small><b class="${lv}">${q}</b></div>
+      <button class="qbtn out w big" data-f="dec" aria-label="Sortie de 1">−</button><button class="qbtn in w big" data-f="inc" aria-label="Entrée de 1">+</button></div>
+    ${lv!=="ok"?`<div class="fh-order ${lv}"><b>À commander : ${toOrder(p)}</b><span>${lv==="zero"?"Pièce en rupture":"Sous le stock mini ("+(+p.min)+")"}</span></div>`:""}
+    <button class="btn w fh-mv" data-f="mvt">Saisir plusieurs pièces d'un coup…</button>
+    ${p.note?`<div class="pnote fh-note">${esc(p.note)}</div>`:""}
+    <dl class="fh-dl"><dt>Machine</dt><dd>${esc(p.device||"—")}</dd><dt>Emplacement</dt><dd>${p.location?esc(p.location):'<span class="hint">À renseigner</span>'}</dd>
+      <dt>Stock mini</dt><dd>${+p.min||'<span class="hint">Non défini</span>'}</dd>
+      <dt>Sorties sur 90 jours</dt><dd>${out90}</dd><dt>Dernière sortie</dt><dd>${lastOut?new Date(lastOut.at).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}):"—"}</dd></dl>
+    <h3 class="lbl">Derniers mouvements</h3>
+    <div class="fh-hist">${hist.length?hist.slice(0,12).map(h=>`<div class="fi"><span class="dl ${h.delta>0?"in":"out"}">${h.delta>0?"+":"−"}${Math.abs(h.delta)}</span><span class="t"><b>${esc(motifLabel(h))}${h.clientCode?" · "+esc(h.clientCode):""}</b><span>${fmtDate(h.at)} · reste ${h.qtyAfter}</span></span></div>`).join(""):`<p class="hint">Aucun mouvement enregistré pour cette pièce.</p>`}</div>
+    <div class="fh-foot"><button class="btn w" data-f="edit">${EDIT_ICON} Modifier la fiche</button></div>`;
+  applyWrite();
+}
+$("#fiche").addEventListener("click",e=>{
+  const b=e.target.closest("[data-f]"); if(!b) return; const p=byId(ficheId); if(!p) return; const a=b.dataset.f;
+  if(a==="close") closeFiche(); else if(a==="inc") askReason(p,1); else if(a==="dec") askReason(p,-1);
+  else if(a==="mvt") openMvt(p); else if(a==="edit") openPiece(p);
+  else if(a==="copy"){ (navigator.clipboard?navigator.clipboard.writeText(p.reference):Promise.reject()).then(()=>toast("Référence copiée."),()=>toast("Référence : "+p.reference)); }
+});
+$("#fiche-ov").onclick=closeFiche;
+document.addEventListener("keydown",e=>{ if(e.key==="Escape" && ficheId && !$("#ov").classList.contains("on") && pal.hidden) closeFiche(); });
 
 /* ---------- recherche express (Ctrl K) ---------- */
 const pal=$("#pal");
@@ -1768,7 +2105,7 @@ $("#pal-res").addEventListener("click",e=>{
   const b=e.target.closest("[data-a]"); if(!b) return;
   const p=byId(b.closest("[data-id]").dataset.id); if(!p) return;
   closePal();
-  if(b.dataset.a==="edit") openPiece(p); else askReason(p, b.dataset.a==="inc"?1:-1);
+  if(b.dataset.a==="edit") openFiche(p); else askReason(p, b.dataset.a==="inc"?1:-1);
 });
 $("#k-open").onclick=openPal;
 document.addEventListener("keydown",e=>{

@@ -549,11 +549,28 @@ td{padding:10px 12px}
 @media (max-width:760px){ .mh-ph{width:52px;height:52px;border-radius:16px;font-size:15px} .mh-ph img{border-radius:16px} }
 .mtile .mb.ph{width:52px;height:52px;border-radius:12px}
 .trow .mb.ph.lg{width:48px;height:48px}
+
+/* logo plus visible */
+.topbar .in{min-height:78px}
+.topbar .tab{min-height:78px}
+.topbar .brand{height:52px}
+.topbar .brand-sep{width:1px;height:36px;background:var(--line);flex:none}
+.topbar .brand-t{display:flex;flex-direction:column;line-height:1.15;flex:none;white-space:nowrap}
+.topbar .brand-t b{font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:15px;color:var(--navy)}
+.topbar .brand-t small{font-size:12px;color:var(--muted)}
+@media (prefers-color-scheme:dark){ .topbar .brand{height:46px;padding:4px 8px;border-radius:10px} }
+@media (max-width:1400px){ .topbar .brand-sep,.topbar .brand-t{display:none} }
+@media (max-width:760px){
+  .topbar .in{min-height:64px}
+  .topbar .brand{height:42px}
+  .mcols nav{top:64px}
+}
 </style>
 </head>
 <body>
 <div class="topbar"><div class="in">
   <img class="brand" src="logo.png" alt="KITVIA — Le diagnostic vétérinaire en toute confiance">
+  <span class="brand-sep" aria-hidden="true"></span><span class="brand-t"><b>Stock pièces</b><small>Atelier Fabien</small></span>
   <nav class="tabs" id="tabs" role="tablist" aria-label="Navigation">
     <button class="tab" data-tab="dash">Accueil<span class="n" id="n-alert">0</span></button>
     <button class="tab" data-tab="pieces">Pièces<span class="n" id="n-pieces">0</span></button>

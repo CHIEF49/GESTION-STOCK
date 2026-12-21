@@ -801,7 +801,7 @@ function mcol(d){ if(MCOL[d]) return MCOL[d]; let h=0; for(const c of String(d||
 function msh(d){ if(MSH[d]) return MSH[d]; const w=String(d||"?").replace(/[^A-Za-z0-9 ]/g,"").trim().split(/\s+/); return ((w[0]||"?")[0]+(w[1]?w[1][0]:(w[0]||"?")[1]||"")).toUpperCase(); }
 let mPhotos={}, mPhotosBlocked=false;
 // Photos fournies avec l'appli (dossier images/machines) ; une photo ajoutée dans l'appli les remplace.
-const MPHOTO={"AiA 360":"images/machines/aia-360.jpg","eKCELL-IA":"images/machines/ekcell-ia.jpg","KBIO 5":"images/machines/kbio-5.jpg","KBIO 6":"images/machines/kbio-6.jpg","KBIO 7":"images/machines/kbio-7.jpg","KHEMA 6":"images/machines/khema-6.jpg","PROVET":"images/machines/provet.jpg"};
+const MPHOTO={"AiA 360":"images/machines/aia-360.jpg","eKCELL-IA":"images/machines/ekcell-ia.jpg","KBIO 5":"images/machines/kbio-5.jpg","KBIO 6":"images/machines/kbio-6.jpg","KBIO 7":"images/machines/kbio-7.jpg","KHEMA 6":"images/machines/khema-6.jpg","PROVET":"images/machines/provet.jpg","KBIO 4":"images/machines/kbio-4.jpg","KHEMA4":"images/machines/khema4.jpg"};
 function mphoto(d){ return mPhotos[d] || MPHOTO[d] || ""; }
 function mid(d){ return String(d||"").replace(/[\/#?\[\]]/g,"_").slice(0,200)||"_"; }
 function badge(d, size){

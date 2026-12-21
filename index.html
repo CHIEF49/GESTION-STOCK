@@ -767,7 +767,7 @@ let loadErr = "";
 let curMachine = "";
 // Machines affichées même si aucune pièce ne leur est encore rattachée
 // (le nom doit être identique au champ « Appareil » des pièces).
-const MACHINES_EN_PLUS = ["KBIO 5", "KBIO 7"];
+const MACHINES_EN_PLUS = ["KBIO 5", "KBIO 7", "KHEMA 6", "eKCELL-IA"];
 const cpt = { sel:null, dir:-1, n:1, r:"maintenance", code:"", q:"" };
 
 /* ---------- utils ---------- */
@@ -781,8 +781,8 @@ function toast(msg, action, label){
 }
 
 /* ---------- couleurs des machines ---------- */
-const MCOL={"PROVET":"#2f6fb0","KBIO 6":"#6d4fc2","KHEMA4":"#13857a","Autres":"#5c5e77","AiA 360":"#b5600f","KBIO 4":"#a8346f","KBIO 5":"#1d7894","KBIO 7":"#8a5a1c"};
-const MSH={"PROVET":"PV","KBIO 6":"K6","KHEMA4":"KH","Autres":"AU","AiA 360":"AI","KBIO 4":"K4","KBIO 5":"K5","KBIO 7":"K7"};
+const MCOL={"PROVET":"#2f6fb0","KBIO 6":"#6d4fc2","KHEMA4":"#13857a","Autres":"#5c5e77","AiA 360":"#b5600f","KBIO 4":"#a8346f","KBIO 5":"#1d7894","KBIO 7":"#8a5a1c","KHEMA 6":"#3f6b3a","eKCELL-IA":"#4a5a9a"};
+const MSH={"PROVET":"PV","KBIO 6":"K6","KHEMA4":"KH","Autres":"AU","AiA 360":"AI","KBIO 4":"K4","KBIO 5":"K5","KBIO 7":"K7","KHEMA 6":"H6","eKCELL-IA":"EK"};
 const XCOL=["#2f6fb0","#6d4fc2","#13857a","#b5600f","#a8346f","#1d7894","#8a5a1c","#4a5a9a"];
 function mcol(d){ if(MCOL[d]) return MCOL[d]; let h=0; for(const c of String(d||"")) h=(h*31+c.charCodeAt(0))>>>0; return d?XCOL[h%XCOL.length]:"#5c5e77"; }
 function msh(d){ if(MSH[d]) return MSH[d]; const w=String(d||"?").replace(/[^A-Za-z0-9 ]/g,"").trim().split(/\s+/); return ((w[0]||"?")[0]+(w[1]?w[1][0]:(w[0]||"?")[1]||"")).toUpperCase(); }

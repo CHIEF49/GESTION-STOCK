@@ -786,6 +786,22 @@ body.on-pieces .foot-imp{display:block}
   .mcols>nav{display:none}
   .sb-i.empty{color:var(--muted)} .sb-i.empty .mb{opacity:.6}
 }
+
+/* logo plus grand sur PC */
+@media (min-width:761px) and (max-width:1179px){
+  .topbar .brand{height:60px}
+}
+@media (min-width:1180px){
+  body{padding-left:284px}
+  .topbar{width:284px}
+  .topbar .in{padding-top:20px}
+  .topbar .brand{width:252px!important;height:auto!important;max-width:none;margin:0 2px 4px;align-self:center}
+  .topbar .brand-t{align-items:center;text-align:center;margin:0 8px 16px}
+  .topbar .brand-t b{font-size:14px}
+}
+@media (min-width:1180px) and (prefers-color-scheme:dark){
+  .topbar .brand{padding:8px 12px;border-radius:14px}
+}
 </style>
 </head>
 <body>

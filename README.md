@@ -68,3 +68,7 @@ L'historique se filtre par motif et par code client. Après chaque mouvement, un
 - **Ctrl K** : recherche express, avec − / + directement dans les résultats.
 - Le mode sombre suit le réglage clair / sombre de l'appareil.
 
+## Photos des machines
+
+Dans **Machines**, touchez la pastille de la machine (icône appareil photo) pour ajouter sa photo : elle remplace la pastille partout dans l'appli. Les photos sont réduites (192 px) et enregistrées dans Firestore, collection `machines` : la règle correspondante doit figurer dans les règles Firestore (voir `firestore.rules`).
+

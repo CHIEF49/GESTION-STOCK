@@ -536,6 +536,19 @@ td{padding:10px 12px}
   .toast{left:12px;right:12px;transform:none;max-width:none}
 }
 @media (max-width:760px){ .mcols nav{top:56px} }
+
+.mb.ph{background:#fff;padding:0;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.mb.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.mh-ph{width:64px;height:64px;border-radius:19px;background:#fff;border:0;padding:0;position:relative;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center;font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:19px}
+.mh-ph img{width:100%;height:100%;object-fit:cover;border-radius:19px;display:block}
+.mh-ph .cam{position:absolute;right:-6px;bottom:-6px;width:26px;height:26px;border-radius:50%;background:#33325a;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff}
+.mh-ph:hover .cam{background:#76cbf4;color:#22213f}
+.phbox{display:flex;justify-content:center;margin:4px 0 10px}
+.phbox img{width:160px;height:160px;border-radius:24px;object-fit:cover;box-shadow:0 0 0 1px var(--line)}
+.phbox .mb.xl{width:120px;height:120px;border-radius:30px;font-size:34px;color:#fff}
+@media (max-width:760px){ .mh-ph{width:52px;height:52px;border-radius:16px;font-size:15px} .mh-ph img{border-radius:16px} }
+.mtile .mb.ph{width:52px;height:52px;border-radius:12px}
+.trow .mb.ph.lg{width:48px;height:48px}
 </style>
 </head>
 <body>
@@ -786,7 +799,50 @@ const MSH={"PROVET":"PV","KBIO 6":"K6","KHEMA4":"KH","Autres":"AU","AiA 360":"AI
 const XCOL=["#2f6fb0","#6d4fc2","#13857a","#b5600f","#a8346f","#1d7894","#8a5a1c","#4a5a9a"];
 function mcol(d){ if(MCOL[d]) return MCOL[d]; let h=0; for(const c of String(d||"")) h=(h*31+c.charCodeAt(0))>>>0; return d?XCOL[h%XCOL.length]:"#5c5e77"; }
 function msh(d){ if(MSH[d]) return MSH[d]; const w=String(d||"?").replace(/[^A-Za-z0-9 ]/g,"").trim().split(/\s+/); return ((w[0]||"?")[0]+(w[1]?w[1][0]:(w[0]||"?")[1]||"")).toUpperCase(); }
-function badge(d, size){ return `<span class="mb${size?" "+size:""}" style="background:${mcol(d)}" title="${esc(d||"")}" aria-hidden="true">${esc(msh(d))}</span>`; }
+let mPhotos={}, mPhotosBlocked=false;
+// Photos fournies avec l'appli (dossier images/machines) ; une photo ajoutée dans l'appli les remplace.
+const MPHOTO={"AiA 360":"images/machines/aia-360.jpg","eKCELL-IA":"images/machines/ekcell-ia.jpg","KBIO 5":"images/machines/kbio-5.jpg","KBIO 6":"images/machines/kbio-6.jpg","KBIO 7":"images/machines/kbio-7.jpg","KHEMA 6":"images/machines/khema-6.jpg","PROVET":"images/machines/provet.jpg"};
+function mphoto(d){ return mPhotos[d] || MPHOTO[d] || ""; }
+function mid(d){ return String(d||"").replace(/[\/#?\[\]]/g,"_").slice(0,200)||"_"; }
+function badge(d, size){
+  const ph=mphoto(d);
+  if(ph) return `<span class="mb ph${size?" "+size:""}" title="${esc(d||"")}" aria-hidden="true"><img src="${ph}" alt=""></span>`;
+  return `<span class="mb${size?" "+size:""}" style="background:${mcol(d)}" title="${esc(d||"")}" aria-hidden="true">${esc(msh(d))}</span>`;
+}
+/* photo d'une machine : réduite à 192 px et enregistrée dans Firebase (collection « machines ») */
+function shrinkImage(file, size){
+  return new Promise((ok,ko)=>{
+    const img=new Image(), url=URL.createObjectURL(file);
+    img.onload=()=>{ const c=document.createElement("canvas"); c.width=c.height=size; const g=c.getContext("2d");
+      const r=Math.max(size/img.width,size/img.height), w=img.width*r, h=img.height*r;
+      g.fillStyle="#fff"; g.fillRect(0,0,size,size); g.drawImage(img,(size-w)/2,(size-h)/2,w,h);
+      URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg",0.82)); };
+    img.onerror=()=>{ URL.revokeObjectURL(url); ko(new Error("image")); };
+    img.src=url;
+  });
+}
+function photoRulesHelp(){ toast("Photo non enregistrée : ajoutez la règle « machines » dans Firestore (voir le README)."); }
+function openPhoto(d){
+  const has=!!mPhotos[d], cur=mphoto(d);
+  openModal(`<h2>Photo de ${esc(d)}</h2>
+    <div class="phbox">${cur?`<img src="${cur}" alt="Photo actuelle de ${esc(d)}">`:badge(d,"xl")}</div>
+    <p class="hint">Prenez la machine en photo avec le téléphone ou choisissez une image. Elle est recadrée en carré et remplace la pastille ${esc(msh(d))} partout dans l'appli.</p>
+    <input type="file" id="ph-file" accept="image/*" hidden>
+    <div class="mfoot">${has?`<button type="button" class="btn danger left w" id="ph-del">${MPHOTO[d]?"Revenir à la photo d'origine":"Retirer la photo"}</button>`:""}
+      <button type="button" class="btn" id="cancel">Fermer</button>
+      <button type="button" class="btn primary w" id="ph-pick">${cur?"Changer la photo":"Choisir une photo"}</button></div>`);
+  applyWrite();
+  $("#cancel").onclick=closeModal;
+  $("#ph-pick").onclick=()=>$("#ph-file").click();
+  $("#ph-file").onchange=async e=>{
+    const f=e.target.files[0]; if(!f) return;
+    let data; try{ data=await shrinkImage(f,192); }catch{ return toast("Image illisible : choisissez une photo JPEG ou PNG."); }
+    closeModal(); mPhotos[d]=data; renderAll();
+    db.doc("machines/"+mid(d)).set({name:d, photo:data, at:Date.now()}).catch(err=>{ delete mPhotos[d]; renderAll(); if(err&&err.code==="permission-denied") photoRulesHelp(); else writeErr(err); });
+    toast("Photo enregistrée.");
+  };
+  if(has) $("#ph-del").onclick=()=>{ closeModal(); delete mPhotos[d]; renderAll(); db.doc("machines/"+mid(d)).delete().catch(writeErr); toast("Photo retirée."); };
+}
 
 /* ---------- motif obligatoire des mouvements ---------- */
 const RAISONS={ maintenance:"Maintenance/Intervention", reappro:"Réapprovisionnement", correction:"Correction de stock" };
@@ -1007,7 +1063,7 @@ function noteOffline(){ if(!navigator.onLine) toast("Hors ligne : enregistré su
 function renderMachines(){
   const ds = devices();
   $("#n-machines").textContent = ds.length;
-  if(!curMachine || !ds.includes(curMachine)) curMachine = ds[0] || "";
+  if(loaded.pieces && (!curMachine || !ds.includes(curMachine))) curMachine = ds.find(d=>pieces.some(p=>p.device===d)) || ds[0] || "";
   if(!loaded.pieces){ $("#m-list").innerHTML=`<div class="hint" style="padding:10px">${loadErr||"Chargement…"}</div>`; $("#m-main").innerHTML=""; return; }
   if(!ds.length){ $("#m-list").innerHTML=`<div class="hint" style="padding:10px">Aucune machine. Indiquez l'appareil de chaque pièce pour les regrouper ici.</div>`; $("#m-main").innerHTML=""; return; }
   const mbtn = d=>{
@@ -1027,7 +1083,10 @@ function renderMachines(){
   const shared = pieces.filter(p=>p.device!==curMachine && p.reference && refs.has(norm(p.reference)));
   $("#m-main").innerHTML = `
     <section class="mhero" style="background:${mcol(curMachine)}">
-      <span class="mb xl" aria-hidden="true" style="color:${mcol(curMachine)}">${esc(msh(curMachine))}</span>
+      <button type="button" class="mh-ph w" data-photo="1" aria-label="${mphoto(curMachine)?"Changer":"Ajouter"} la photo de ${esc(curMachine)}">
+        ${mphoto(curMachine)?`<img src="${mphoto(curMachine)}" alt="">`:`<span style="color:${mcol(curMachine)}">${esc(msh(curMachine))}</span>`}
+        <span class="cam"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+      </button>
       <div class="mh-t"><span>Machine</span><h2>${esc(curMachine)}</h2><span>${!mine.length?"Aucune pièce rattachée pour l'instant.":zero?`${zero} pièce${zero>1?"s":""} en rupture à réapprovisionner.`:"Toutes les pièces sont en stock."}</span></div>
       <div class="mh-k"><span><small>Références</small><b>${mine.length}</b></span><span><small>Pièces</small><b>${total}</b></span><span class="w"><small>Ruptures</small><b class="${zero?"bad":"ok"}">${zero}</b></span></div>
     </section>
@@ -1050,6 +1109,7 @@ function renderMachines(){
       <div class="t"><div style="font-weight:600">${esc(p.name)}</div><div class="hint">${esc(p.device)} · <span class="mono">${esc(p.location||p.reference)}</span></div></div>
       <span class="qv" style="font-weight:800">${+p.quantity||0}</span></div>`).join("")}</div>`:""}`;
   $("#m-add").onclick=()=>openPiece(null, curMachine);
+  $("#m-main [data-photo]").onclick=()=>openPhoto(curMachine);
   applyWrite();
 }
 $("#m-list").addEventListener("click", e=>{ const b=e.target.closest("[data-m]"); if(b){ curMachine=b.dataset.m; renderMachines(); } });
@@ -1769,6 +1829,10 @@ const dbReady = new Promise(r=>{ if(window.stockDb) r(window.stockDb); else wind
     else renderAll();
     done();
   }, onErr);
+  db.collection("machines").onSnapshot(s=>{
+    mPhotos={}; s.docs.forEach(d=>{ const x=d.data(); if(x&&x.name&&x.photo) mPhotos[x.name]=x.photo; });
+    if(!typingInComptoir()) renderAll();
+  }, e=>{ mPhotosBlocked=true; console.warn("Photos des machines indisponibles", e&&e.code); });
   db.collection("mouvements").orderBy("at","desc").limit(300).onSnapshot(s=>{
     mvts=s.docs.map(d=>({...d.data(),_id:d.id}));
     if(typingInComptoir()) return;

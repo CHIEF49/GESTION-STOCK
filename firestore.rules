@@ -15,5 +15,8 @@ service cloud.firestore {
     match /mouvements/{id} {
       allow read, write: if autorise();
     }
+    match /machines/{id} {
+      allow read, write: if autorise();
+    }
   }
 }

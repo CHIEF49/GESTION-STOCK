@@ -45,3 +45,12 @@ La page est hébergée par GitHub Pages ; les données sont stockées dans Fireb
 Se connecter, puis cliquer sur **Importer un fichier JSON** en bas de la page. Seule la liste `pieces` du fichier est importée.
 
 L'offre gratuite de Firebase (Spark) suffit largement pour un atelier.
+
+## Sur le téléphone
+
+L'appli s'installe comme une vraie application :
+- **Android (Chrome)** : menu **Plus › Installer l'appli sur ce téléphone**, ou menu ⋮ de Chrome › **Installer l'application**.
+- **iPhone (Safari)** : bouton **Partager › Sur l'écran d'accueil**.
+
+Une fois installée, elle s'ouvre en plein écran sur le Comptoir et fonctionne **sans réseau** : les saisies sont gardées sur l'appareil et envoyées automatiquement au retour de la connexion (le statut en haut indique « Hors ligne »). Il faut s'être connecté au moins une fois avec du réseau.
+

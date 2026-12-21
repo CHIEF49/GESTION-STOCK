@@ -461,7 +461,7 @@ td{padding:10px 12px}
 .ro.on{border-color:var(--navy);background:var(--sky-soft);box-shadow:inset 0 0 0 1px var(--navy)}
 .rcode{margin:10px 0 0}
 .rcode input{font-size:16px;letter-spacing:.04em;text-transform:uppercase;min-height:44px}
-@media (max-width:520px){ .rs{grid-template-columns:1fr} .ro{min-height:52px;flex-direction:row;align-items:baseline;gap:8px} }
+@media (max-width:520px){ .rs{grid-template-columns:1fr} .ro{min-height:52px;gap:0} }
 
 /* recherche express */
 .pal-ov{position:fixed;inset:0;background:rgba(20,20,40,.45);z-index:30;display:flex;justify-content:center;align-items:flex-start;padding:10vh 14px 14px}
@@ -528,7 +528,7 @@ td{padding:10px 12px}
 @media (min-width:761px) and (max-width:1100px){ .kbtn{flex:none;width:40px;padding:0;justify-content:center} .kbtn .kt{display:none} .topbar .tabs{overflow-x:auto;scrollbar-width:none} }
 
 .modal{max-width:580px}
-.ro b{overflow-wrap:anywhere}
+.ro b{overflow-wrap:normal}
 .rcode input::placeholder{text-transform:none;letter-spacing:0}
 @media (max-width:760px){
   .kbtn{flex:none!important;width:40px!important;padding:0!important;justify-content:center}
@@ -671,7 +671,7 @@ td{padding:10px 12px}
       </div>
       <div class="chips" id="h-r" role="group" aria-label="Filtrer par motif">
         <button class="chip on" data-r="">Tout</button>
-        <button class="chip" data-r="maintenance">Maintenance</button>
+        <button class="chip" data-r="maintenance">Maintenance/Intervention</button>
         <button class="chip" data-r="reappro">Réapprovisionnement</button>
         <button class="chip" data-r="correction">Correction</button>
       </div>
@@ -789,13 +789,13 @@ function msh(d){ if(MSH[d]) return MSH[d]; const w=String(d||"?").replace(/[^A-Z
 function badge(d, size){ return `<span class="mb${size?" "+size:""}" style="background:${mcol(d)}" title="${esc(d||"")}" aria-hidden="true">${esc(msh(d))}</span>`; }
 
 /* ---------- motif obligatoire des mouvements ---------- */
-const RAISONS={ maintenance:"Maintenance", reappro:"Réapprovisionnement", correction:"Correction de stock" };
-function motifText(r, code){ return r==="maintenance" ? "Maintenance · "+code : RAISONS[r]||""; }
+const RAISONS={ maintenance:"Maintenance/Intervention", reappro:"Réapprovisionnement", correction:"Correction de stock" };
+function motifText(r, code){ return r==="maintenance" ? "Maintenance/Intervention · "+code : RAISONS[r]||""; }
 let lastCode=""; try{ lastCode=localStorage.getItem("dernier-code-client")||""; }catch{}
 function knownClients(){ return [...new Set([lastCode, ...mvts.map(m=>m.clientCode)].filter(Boolean))].slice(0,40); }
 function defaultReason(dir){ return dir<0 ? "maintenance" : "reappro"; }
 function reasonBlock(r, code, dir){
-  const opts=[["maintenance","Maintenance","Intervention chez un client"],["reappro","Réapprovisionnement",dir<0?"Retour fournisseur":"Livraison, commande"],["correction","Correction de stock","Erreur, inventaire"]];
+  const opts=[["maintenance","Maintenance/<wbr>Intervention","Chez un client, avec son code"],["reappro","Réapprovisionnement",dir<0?"Retour fournisseur":"Livraison, commande"],["correction","Correction de stock","Erreur, inventaire"]];
   return `<div class="rs" role="radiogroup" aria-label="Motif du mouvement">${opts.map(([k,l,h])=>`<button type="button" class="ro ${r===k?"on":""}" data-rs="${k}" role="radio" aria-checked="${r===k}"><b>${l}</b><small>${h}</small></button>`).join("")}</div>
   <div class="fld rcode" ${r==="maintenance"?"":"hidden"}><label for="r-code">Code client *</label>
     <input id="r-code" class="mono" placeholder="ex. 78VCV09" value="${esc(code||"")}" list="r-codes" autocapitalize="characters" autocomplete="off" spellcheck="false">
@@ -814,7 +814,7 @@ function wireReason(root, state, onChange){
 }
 function reasonError(state){
   if(!RAISONS[state.r]) return "Choisissez le motif du mouvement.";
-  if(state.r==="maintenance" && !state.code) return "Saisissez le code client de la maintenance.";
+  if(state.r==="maintenance" && !state.code) return "Saisissez le code client de la maintenance/intervention.";
   return "";
 }
 function askReason(p, delta){

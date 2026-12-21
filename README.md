@@ -57,7 +57,7 @@ Une fois installée, elle s'ouvre en plein écran sur le Comptoir et fonctionne 
 ## Motif des mouvements
 
 Chaque entrée ou sortie demande un motif :
-- **Maintenance** : avec le **code client** obligatoire (ex. 78VCV09). Le dernier code saisi est proposé par défaut ;
+- **Maintenance/Intervention** : avec le **code client** obligatoire (ex. 78VCV09). Le dernier code saisi est proposé par défaut ;
 - **Réapprovisionnement** ;
 - **Correction de stock** (une quantité modifiée dans la fiche d'une pièce est enregistrée comme correction).
 

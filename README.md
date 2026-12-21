@@ -54,3 +54,17 @@ L'appli s'installe comme une vraie application :
 
 Une fois installée, elle s'ouvre en plein écran sur le Comptoir et fonctionne **sans réseau** : les saisies sont gardées sur l'appareil et envoyées automatiquement au retour de la connexion (le statut en haut indique « Hors ligne »). Il faut s'être connecté au moins une fois avec du réseau.
 
+## Motif des mouvements
+
+Chaque entrée ou sortie demande un motif :
+- **Maintenance** : avec le **code client** obligatoire (ex. 78VCV09). Le dernier code saisi est proposé par défaut ;
+- **Réapprovisionnement** ;
+- **Correction de stock** (une quantité modifiée dans la fiche d'une pièce est enregistrée comme correction).
+
+L'historique se filtre par motif et par code client. Après chaque mouvement, un bouton **Annuler** permet de corriger une erreur de saisie.
+
+## Raccourcis
+
+- **Ctrl K** : recherche express, avec − / + directement dans les résultats.
+- Le mode sombre suit le réglage clair / sombre de l'appareil.
+

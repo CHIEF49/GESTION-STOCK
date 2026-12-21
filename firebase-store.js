@@ -4,7 +4,7 @@
 const SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
 const fail0 = msg => window.dispatchEvent(new CustomEvent("stock-error", { detail: msg }));
 let firebaseConfig, codeAccount, initializeApp, getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail,
-    getFirestore, doc, collection, setDoc, updateDoc, deleteDoc, onSnapshot, getDocs, query, orderBy, limit;
+    getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, collection, setDoc, updateDoc, deleteDoc, onSnapshot, getDocs, query, orderBy, limit;
 try {
   ({ firebaseConfig, codeAccount } = await import("./config.js"));
 } catch (e) {
@@ -15,7 +15,7 @@ try {
 try {
   ({ initializeApp } = await import(SDK + "firebase-app.js"));
   ({ getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } = await import(SDK + "firebase-auth.js"));
-  ({ getFirestore, doc, collection, setDoc, updateDoc, deleteDoc, onSnapshot, getDocs, query, orderBy, limit } = await import(SDK + "firebase-firestore.js"));
+  ({ getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, collection, setDoc, updateDoc, deleteDoc, onSnapshot, getDocs, query, orderBy, limit } = await import(SDK + "firebase-firestore.js"));
 } catch (e) {
   console.error(e);
   fail0("Impossible de charger Firebase (www.gstatic.com). Vérifiez la connexion internet ou un bloqueur de publicités.");
@@ -60,7 +60,10 @@ if (!firebaseConfig || !firebaseConfig.apiKey || firebaseConfig.apiKey.startsWit
   try {
     app = initializeApp(firebaseConfig);
     auth = getAuth(app);
-    fs = getFirestore(app);
+    // Copie locale du stock sur l'appareil : l'appli s'ouvre et enregistre même sans réseau,
+    // les modifications partent dès que la connexion revient.
+    try { fs = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }); }
+    catch (e) { console.warn("Cache local indisponible", e); fs = getFirestore(app); }
   } catch (e) {
     console.error(e);
     fail("Erreur Firebase au démarrage : " + (e && (e.code || e.message) || e));
@@ -118,7 +121,9 @@ if (!firebaseConfig || !firebaseConfig.apiKey || firebaseConfig.apiKey.startsWit
     if (user) {
       login.hidden = true;
       $("#logout").hidden = false;
-      $("#who").textContent = user.email === codeAccount ? "Accès atelier" : (user.email || "");
+      const who = user.email === codeAccount ? "Accès atelier" : (user.email || "");
+      $("#who").textContent = who;
+      const sw = $("#sh-who"); if (sw) sw.textContent = who;
       if (!started) {
         started = true;
         window.stockDb = makeDb(fs);

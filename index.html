@@ -35,7 +35,7 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "IBM Plex Sans",system-ui,sans-serif}
+html,body{overflow-x:clip;margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "IBM Plex Sans",system-ui,sans-serif}
 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px}
 button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:22px 18px 60px}
@@ -283,6 +283,8 @@ textarea.csv{width:100%;height:180px;font-family:"IBM Plex Mono",monospace;font-
   .mbtn.on{border-color:var(--sky)}
   .mcols nav p.hint{display:none}
   .mcols{gap:12px}
+  .mcols nav{flex:1 1 100%;min-width:0;width:100%;position:sticky;top:0;z-index:6;background:var(--bg);margin:-14px -12px 0;padding:10px 12px 8px;width:calc(100% + 24px)}
+  .mlist{min-width:0;max-width:100%}
 
   /* comptoir : bouton Valider toujours visible */
   .cpt-go{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));padding:10px 0 4px;background:linear-gradient(to bottom,transparent,var(--bg) 35%);z-index:5}

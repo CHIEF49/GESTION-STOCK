@@ -2,10 +2,10 @@
 // - Fichiers de l'appli : réseau d'abord (pour recevoir les mises à jour), copie locale si hors ligne.
 // - Bibliothèques externes (Firebase, polices, PDF) : copie locale d'abord, mise à jour en arrière-plan.
 // Les données du stock ne passent pas par ici : Firebase les garde lui-même sur l'appareil.
-const VERSION = "stock-v6";
+const VERSION = "stock-v7";
 const SHELL = [
   "./", "./index.html", "./firebase-store.js", "./config.js", "./logo.png",
-  "./manifest.webmanifest", "./icon-v2-192.png", "./icon-v2-512.png", "./apple-touch-icon.png", "./favicon-v2.ico", "./favicon-v2-32.png"
+  "./manifest.webmanifest", "./icon-v3-192.png", "./icon-v3-512.png", "./apple-touch-icon-v3.png", "./favicon-v3.ico", "./favicon-v3-32.png"
 ];
 const LIBS = [
   "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js",

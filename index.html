@@ -887,6 +887,30 @@ body.on-pieces .foot-imp{display:block}
   .mhero::after{width:220px;height:220px;right:-80px;top:-110px}
   .pc{padding-left:16px}
 }
+
+/* =================== Version pro 7 =================== */
+.ptable tr.grp th{padding:16px 16px 8px;background:var(--panel);border-bottom:1px solid var(--line);text-align:left;font-weight:400;text-transform:none;letter-spacing:0}
+.ptable tr.grp:not(:first-child) th{padding-top:22px;border-top:6px solid var(--bg)}
+.ptable tr.grp .g{display:flex;align-items:center;gap:10px}
+.ptable tr.grp .g b{font-family:Manrope,Inter,sans-serif;font-size:15px;font-weight:800;color:var(--ink)}
+.ptable tr.grp .g small{color:var(--muted);font-size:12.5px}
+.gal{font-style:normal;font-size:12px;font-weight:700;background:var(--bad-soft);color:var(--bad);border-radius:20px;padding:2px 9px}
+@media (min-width:1180px){
+  #v-pieces .card.scroll{overflow:visible}
+  #v-pieces .ptable thead th{position:sticky;top:0;z-index:3;background:var(--panel);box-shadow:0 1px 0 var(--line)}
+  #v-pieces .ptable thead th:first-child{border-top-left-radius:20px} #v-pieces .ptable thead th:last-child{border-top-right-radius:20px}
+}
+@media (max-width:760px){
+  #v-pieces .card.scroll{overflow:visible}
+  .ptable tbody tr.grp{display:block;position:sticky;top:calc(65px + env(safe-area-inset-top));z-index:4}
+  .ptable tbody tr.grp th{display:block;padding:10px 14px 8px;border-top:0!important;box-shadow:0 1px 0 var(--line);background:color-mix(in srgb,var(--panel) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .ptable tbody tr.grp:first-child th{border-radius:20px 20px 0 0}
+  .status-line.ok{font-size:0;gap:0;padding:0 4px}
+  .status-line.ok::before{width:10px;height:10px;box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 20%,transparent)}
+}
+
+.ptable tbody tr.grp{padding:0!important;border:0!important;background:none}
+@media (min-width:761px){ .ptable.grouped th:nth-child(3),.ptable.grouped tr[data-id] td:nth-child(3){display:none} }
 </style>
 </head>
 <body>
@@ -1377,7 +1401,11 @@ function renderPieces(){
   const body = $("#p-body");
   if(!loaded.pieces){ body.innerHTML=`<tr><td colspan="7" class="empty">${loadErr||"Chargement du stock…"}</td></tr>`; return; }
   if(!list.length){ body.innerHTML=`<tr><td colspan="7" class="empty">${pieces.length?"Aucune pièce ne correspond à ces filtres.":"Aucune pièce pour l'instant. Ajoutez-en une ou importez un fichier JSON."}</td></tr>`; return; }
-  body.innerHTML = list.map(p=>`<tr data-id="${esc(p._id)}" class="lv-${low(p)}">
+  const grouped = pSort.k==="device" && !$("#p-dev").value; let lastDev=null;
+  const grpRow = d=>{ const all=pieces.filter(x=>x.device===d), al=all.filter(x=>low(x)!=="ok").length, sh=list.filter(x=>x.device===d).length;
+    return `<tr class="grp"><th colspan="7"><span class="g">${badge(d,"sm")}<b>${esc(d||"Sans machine")}</b><small>${sh===all.length?"":sh+" sur "}${all.length} référence${all.length>1?"s":""}</small>${al?`<i class="gal">${al} à réappro.</i>`:""}</span></th></tr>`; };
+  body.closest("table").classList.toggle("grouped", grouped);
+  body.innerHTML = list.map(p=>`${grouped&&p.device!==lastDev?grpRow(lastDev=p.device):""}<tr data-id="${esc(p._id)}" class="lv-${low(p)}">
       <td class="mono c-ref">${esc(p.reference)}<span class="show-m">${p.device?" · "+esc(p.device):""}${p.location?" · "+esc(p.location):""}</span></td>
       <td class="c-name"><span class="nmw">${badge(p.device,"sm")}<span>${esc(p.name)}</span></span>${p.note?`<div class="hint" style="font-weight:400">${esc(p.note)}</div>`:""}</td>
       <td class="hide-m"><span class="dev"><i class="dot" style="background:${mcol(p.device)}"></i>${esc(p.device||"—")}</span></td>

@@ -802,6 +802,91 @@ body.on-pieces .foot-imp{display:block}
 @media (min-width:1180px) and (prefers-color-scheme:dark){
   .topbar .brand{padding:8px 12px;border-radius:14px}
 }
+
+/* =================== Version pro 5 =================== */
+/* vues : apparition douce */
+@keyframes vin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.wrap>section:not([hidden]),.hero:not([hidden]) .in{animation:vin .22s ease-out}
+@media (prefers-reduced-motion:reduce){ .wrap>section:not([hidden]),.hero:not([hidden]) .in{animation:none} }
+.card{transition:box-shadow .15s ease,border-color .15s ease}
+.btn{transition:background .15s ease,border-color .15s ease,transform .08s ease}
+.btn:active{transform:scale(.98)}
+::selection{background:var(--sky);color:#1d1c3a}
+
+/* connexion : écran de marque */
+.login{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0;align-items:stretch;justify-content:stretch;background:var(--bg)}
+.login-side{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 10% 0%,#47467a 0%,#33325a 45%,#24233f 100%);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:8vh 8vw}
+.login-side::before,.login-side::after{content:"";position:absolute;border-radius:50%;border:2px solid rgba(118,203,244,.18)}
+.login-side::before{width:520px;height:520px;right:-180px;bottom:-200px}
+.login-side::after{width:300px;height:300px;right:-60px;bottom:-80px;background:rgba(118,203,244,.06)}
+.ls-ic{width:132px;height:132px;filter:drop-shadow(0 12px 30px rgba(0,0,0,.35))}
+.ls-t{display:flex;flex-direction:column;gap:4px}
+.ls-t b{font-family:Manrope,Inter,sans-serif;font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.ls-t span{color:#a9def8;font-size:16px}
+.ls-l{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:15px;color:#dcdcee;position:relative;z-index:1}
+.ls-l li{display:flex;align-items:center;gap:12px}
+.ls-l li::before{content:"";width:22px;height:22px;flex:none;border-radius:50%;background:rgba(118,203,244,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2376cbf4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
+.login .modal{align-self:center;justify-self:center;width:min(400px,calc(100% - 32px));max-width:none!important;box-shadow:0 20px 60px rgba(30,30,60,.10);border:1px solid var(--line);padding:30px 30px 22px;margin:24px 0}
+.lf-logo{height:46px;width:auto;margin-bottom:18px}
+.lf-h{font-family:Manrope,Inter,sans-serif;font-size:26px;font-weight:800;margin:0 0 4px}
+.lf-p{margin:0 0 18px}
+@media (max-width:760px){
+  .login{grid-template-columns:1fr;grid-template-rows:auto 1fr;overflow-y:auto}
+  .login-side{flex-direction:row;align-items:center;gap:16px;padding:calc(26px + env(safe-area-inset-top)) 22px 46px;border-radius:0 0 28px 28px}
+  .ls-ic{width:72px;height:72px}
+  .ls-t b{font-size:26px} .ls-t span{font-size:14px}
+  .ls-l{display:none}
+  .login .modal{align-self:start;margin:-26px 0 24px;padding:24px 20px 18px}
+  .lf-logo{display:none}
+}
+
+/* pièces sur téléphone : lignes compactes */
+@media (max-width:760px){
+  #v-pieces select.f{flex:0 0 132px!important}
+  #v-pieces .chips{flex:1 1 0!important;min-width:0;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;margin-right:-12px;padding-right:12px}
+  #v-pieces .chips::-webkit-scrollbar{display:none}
+  #v-pieces .chip{flex:none}
+  .ptable tbody tr[data-id]{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name qty" "ref qty";row-gap:2px;padding:10px 12px 10px 14px;align-items:center}
+  .ptable tbody tr.lv-zero{box-shadow:inset 4px 0 0 var(--bad)}
+  .ptable tbody tr.lv-low{box-shadow:inset 4px 0 0 #e09a2b}
+  .ptable td.c-tag,.ptable td.c-act{display:none}
+  .ptable td.c-name{font-size:15px;line-height:1.3}
+  .ptable td.c-name .nmw{align-items:center}
+  .ptable td.c-name .hint{display:none}
+  .ptable td.c-ref{padding-left:38px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ptable td.c-qty{align-self:center}
+  .ptable .qty button{width:36px;height:36px}
+  .ptable .qty .q{min-width:28px;font-size:17px}
+}
+
+@media (hover:none){ .ptable tbody tr[data-id]:hover{background:none} .crow:hover,.sb-i:hover{background:none} }
+
+/* =================== Version pro 6 =================== */
+.mhero{position:relative;overflow:hidden;background-image:linear-gradient(120deg,rgba(255,255,255,.14),rgba(0,0,0,.22))!important;box-shadow:0 14px 34px -14px rgba(30,30,60,.45)}
+.mhero::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-90px;top:-170px;border:2px solid rgba(255,255,255,.16);pointer-events:none}
+.mhero>*{position:relative;z-index:1}
+.mh-ph{width:84px!important;height:84px!important}
+.mh-bar{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.25);margin-top:10px;max-width:280px;overflow:hidden}
+.mh-bar i{display:block;height:100%;background:#fff;border-radius:3px}
+.pc{position:relative;overflow:hidden}
+.pc.lv-zero{box-shadow:inset 4px 0 0 var(--bad)} .pc.lv-low{box-shadow:inset 4px 0 0 #e09a2b}
+.trow{position:relative}
+.trow.lv-zero{box-shadow:inset 4px 0 0 var(--bad)} .trow.lv-low{box-shadow:inset 4px 0 0 #e09a2b}
+.kpi{transition:transform .15s ease,box-shadow .15s ease}
+@media (hover:hover){ .kpi:hover{transform:translateY(-2px)} .mtile:hover{transform:translateY(-2px)} }
+.mtile{transition:transform .15s ease,box-shadow .15s ease}
+@media (max-width:760px){
+  .hero .in{padding-top:16px!important;padding-bottom:46px!important;gap:10px!important}
+  .hero h1{font-size:26px!important;margin:2px 0!important}
+  #hero-sum{font-size:13.5px}
+  .hero .btn{min-height:42px;font-size:14px;flex:1 1 0}
+  .trow{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;padding:12px 12px 12px 14px!important}
+  .trow .tag{display:none}
+  .trow .btn{margin:0!important;min-height:38px;padding:0 12px}
+  .mh-ph{width:64px!important;height:64px!important}
+  .mhero::after{width:220px;height:220px;right:-80px;top:-110px}
+  .pc{padding-left:16px}
+}
 </style>
 </head>
 <body>
@@ -824,7 +909,7 @@ body.on-pieces .foot-imp{display:block}
   <button class="btn sm" id="logout" hidden>Se déconnecter</button>
 </div></div>
 <section class="hero" id="hero" hidden><div class="in">
-  <div class="ht"><span id="hero-date"></span><h1>Tableau de bord</h1><span id="hero-sum"></span></div>
+  <div class="ht"><span id="hero-date"></span><h1 id="hero-h">Tableau de bord</h1><span id="hero-sum"></span></div>
   <button class="btn ghost-w" type="button" data-goto="comptoir"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg>Ouvrir le comptoir</button>
   <button class="btn sky w" type="button" id="hero-add">+ Nouvelle pièce</button>
 </div></section>
@@ -964,10 +1049,19 @@ body.on-pieces .foot-imp{display:block}
 
 <!-- Connexion -->
 <div class="login" id="login" hidden>
-  <form class="modal" id="login-form" style="max-width:380px">
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-      <img src="logo.png" alt="KITVIA" style="height:52px;width:auto">
-    </div>
+  <aside class="login-side" aria-hidden="true">
+    <img class="ls-ic" src="icon-v3-512.png" alt="">
+    <div class="ls-t"><b>Stock pièces</b><span>Atelier Fabien · KITVIA</span></div>
+    <ul class="ls-l">
+      <li>Entrées et sorties en un geste, avec le motif</li>
+      <li>Alertes de rupture et de stock bas</li>
+      <li>Fonctionne aussi sans réseau</li>
+    </ul>
+  </aside>
+  <form class="modal" id="login-form">
+    <img src="logo.png" alt="KITVIA" class="lf-logo">
+    <h1 class="lf-h">Connexion</h1>
+    <p class="hint lf-p">Entrez le code de l'atelier pour accéder au stock.</p>
     <div id="mode-code">
       <div class="fld"><label for="l-code">Code de l'atelier</label><input id="l-code" name="code" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="current-password" style="font-size:22px;letter-spacing:.3em;text-align:center;min-height:52px"></div>
     </div>
@@ -1180,6 +1274,7 @@ function renderDash(){
   const week = mvts.filter(h=>h.at>=Date.now()-7*864e5).length;
   const n = pieces.length, pct = n?Math.round((n-zero)/n*100):0;
   const dash = Math.round(163.4*pct/100*10)/10;
+  const hr=new Date().getHours(); $("#hero-h").textContent = hr<5||hr>=18 ? "Bonsoir" : hr<13 ? "Bonjour" : "Bon après-midi";
   $("#hero-date").textContent = new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,c=>c.toUpperCase())+" · Atelier Fabien";
   $("#hero-sum").textContent = !loaded.pieces ? (loadErr?"":"Chargement du stock…") : !n ? "Aucune pièce pour l'instant." :
     al ? [zero?`${zero} pièce${zero>1?"s":""} en rupture`:"", lowN?`${lowN} en stock bas`:""].filter(Boolean).join(" et ")+` · ${n-zero} références disponibles sur ${n}.` : "Toutes les pièces sont en stock.";
@@ -1197,7 +1292,7 @@ function renderDash(){
   const todo = alerts().sort((a,b)=>(low(a)==="zero"?0:1)-(low(b)==="zero"?0:1)||cmp(a,b,"device",1));
   if(!loaded.pieces) $("#d-todo").innerHTML=`<div class="empty">${loadErr||"Chargement du stock…"}</div>`;
   else if(!todo.length) $("#d-todo").innerHTML=`<div class="ok-banner">${n?"Rien à réapprovisionner : aucune rupture ni stock bas.":"Aucune pièce pour l'instant. Ajoutez-en une ou importez un fichier JSON."}</div>`;
-  else $("#d-todo").innerHTML = todo.map(p=>`<div class="trow" data-id="${esc(p._id)}">
+  else $("#d-todo").innerHTML = todo.map(p=>`<div class="trow lv-${low(p)}" data-id="${esc(p._id)}">
       ${badge(p.device,"lg")}
       <div class="t"><b>${esc(p.name)}</b><span><span class="mono">${esc(p.reference)}</span> · ${esc(p.device||"—")}${p.location?" · "+esc(p.location):""}</span></div>
       <span class="tord"><small>Stock ${+p.quantity||0}${+p.min?" / mini "+(+p.min):""}</small><b>À commander : ${toOrder(p)}</b></span>
@@ -1282,7 +1377,7 @@ function renderPieces(){
   const body = $("#p-body");
   if(!loaded.pieces){ body.innerHTML=`<tr><td colspan="7" class="empty">${loadErr||"Chargement du stock…"}</td></tr>`; return; }
   if(!list.length){ body.innerHTML=`<tr><td colspan="7" class="empty">${pieces.length?"Aucune pièce ne correspond à ces filtres.":"Aucune pièce pour l'instant. Ajoutez-en une ou importez un fichier JSON."}</td></tr>`; return; }
-  body.innerHTML = list.map(p=>`<tr data-id="${esc(p._id)}">
+  body.innerHTML = list.map(p=>`<tr data-id="${esc(p._id)}" class="lv-${low(p)}">
       <td class="mono c-ref">${esc(p.reference)}<span class="show-m">${p.device?" · "+esc(p.device):""}${p.location?" · "+esc(p.location):""}</span></td>
       <td class="c-name"><span class="nmw">${badge(p.device,"sm")}<span>${esc(p.name)}</span></span>${p.note?`<div class="hint" style="font-weight:400">${esc(p.note)}</div>`:""}</td>
       <td class="hide-m"><span class="dev"><i class="dot" style="background:${mcol(p.device)}"></i>${esc(p.device||"—")}</span></td>
@@ -1351,8 +1446,9 @@ function renderMachines(){
   };
   $("#m-list").innerHTML = ds.map(mbtn).join("");
 
-  const mine = pieces.filter(p=>p.device===curMachine).sort((a,b)=>(low(a)==="zero"?0:1)-(low(b)==="zero"?0:1)||cmp(a,b,"name",1));
-  const total = mine.reduce((s,p)=>s+(+p.quantity||0),0), zero=mine.filter(p=>low(p)==="zero").length;
+  const mine = pieces.filter(p=>p.device===curMachine).sort((a,b)=>({zero:0,low:1,ok:2}[low(a)])-({zero:0,low:1,ok:2}[low(b)])||cmp(a,b,"name",1));
+  const total = mine.reduce((s,p)=>s+(+p.quantity||0),0), zero=mine.filter(p=>low(p)!=="ok").length;
+  const avail = mine.length?Math.round(mine.filter(p=>low(p)!=="zero").length/mine.length*100):0;
   const refs = new Set(mine.map(p=>norm(p.reference)));
   const shared = pieces.filter(p=>p.device!==curMachine && p.reference && refs.has(norm(p.reference)));
   $("#m-main").innerHTML = `
@@ -1361,15 +1457,15 @@ function renderMachines(){
         ${mphoto(curMachine)?`<img src="${mphoto(curMachine)}" alt="">`:`<span style="color:${mcol(curMachine)}">${esc(msh(curMachine))}</span>`}
         <span class="cam"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
       </button>
-      <div class="mh-t"><span>Machine</span><h2>${esc(curMachine)}</h2><span>${!mine.length?"Aucune pièce rattachée pour l'instant.":zero?`${zero} pièce${zero>1?"s":""} en rupture à réapprovisionner.`:"Toutes les pièces sont en stock."}</span></div>
-      <div class="mh-k"><span><small>Références</small><b>${mine.length}</b></span><span><small>Pièces</small><b>${total}</b></span><span class="w"><small>Ruptures</small><b class="${zero?"bad":"ok"}">${zero}</b></span></div>
+      <div class="mh-t"><span>Machine</span><h2>${esc(curMachine)}</h2><span>${!mine.length?"Aucune pièce rattachée pour l'instant.":zero?`${zero} pièce${zero>1?"s":""} à réapprovisionner.`:"Toutes les pièces sont en stock."}</span>${mine.length?`<span class="mh-bar" title="Disponibilité ${avail} %"><i style="width:${avail}%"></i></span>`:""}</div>
+      <div class="mh-k"><span><small>Références</small><b>${mine.length}</b></span><span><small>Pièces</small><b>${total}</b></span><span class="w"><small>À réappro.</small><b class="${zero?"bad":"ok"}">${zero}</b></span></div>
     </section>
     <div class="toolbar" style="margin:0"><h2 class="sec" style="flex:1">Pièces de rechange</h2>
       <button class="btn primary w" id="m-add">+ Pièce pour ${esc(curMachine)}</button></div>
     ${mine.length?"":`<div class="card empty">Aucune pièce rattachée à cette machine pour l'instant. Ajoutez-en une avec « + Pièce pour ${esc(curMachine)} ».</div>`}
     <div class="grid-cards">${mine.map(p=>{
       const lv=low(p), q=+p.quantity||0;
-      return `<article class="pc" data-id="${esc(p._id)}">
+      return `<article class="pc lv-${lv}" data-id="${esc(p._id)}">
         <div class="top"><span class="mono" style="color:var(--muted)">${esc(p.reference)}</span>${tag(p)}</div>
         <div class="nm">${esc(p.name)}</div>
         ${p.note?`<div class="pnote">${esc(p.note)}</div>`:""}

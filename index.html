@@ -911,6 +911,45 @@ body.on-pieces .foot-imp{display:block}
 
 .ptable tbody tr.grp{padding:0!important;border:0!important;background:none}
 @media (min-width:761px){ .ptable.grouped th:nth-child(3),.ptable.grouped tr[data-id] td:nth-child(3){display:none} }
+
+/* =================== Version pro 8 =================== */
+/* fiche pièce : bandeau aux couleurs de la machine */
+.fh-head{background:linear-gradient(120deg,rgba(255,255,255,.16),rgba(0,0,0,.24)),var(--mc,#33325a);color:#fff;border-radius:18px;padding:16px 16px 18px;position:relative;overflow:hidden;box-shadow:0 12px 28px -14px rgba(30,30,60,.5)}
+.fh-head::after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;right:-70px;top:-100px;border:2px solid rgba(255,255,255,.18)}
+.fh-head .hint{color:rgba(255,255,255,.82)!important;font-weight:600}
+.fh-head h2{color:#fff}
+.fh-head .mb{background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.fh-top{position:relative;z-index:2}
+.fh-stock{border:1px solid var(--line)}
+
+/* téléphone : barres en verre dépoli, onglet actif en pastille */
+@media (max-width:760px){
+  .topbar{background:color-mix(in srgb,var(--panel) 82%,transparent)!important;-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px)}
+  .bnav{background:color-mix(in srgb,var(--panel) 84%,transparent)!important;-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px)}
+  .bnav button.on::before{display:none}
+  .bnav button svg{box-sizing:content-box;padding:4px 14px;border-radius:15px;transition:background .18s ease}
+  .bnav button.on:not(.main) svg{background:var(--sky-soft)}
+  .bnav button.on{font-weight:700}
+  .bnav button .badge{top:2px!important}
+  .hero .in{padding-bottom:34px!important}
+  .kpis .kpi{box-shadow:0 10px 24px -12px rgba(30,30,60,.25)}
+}
+@media (max-width:760px) and (prefers-color-scheme:dark){ .bnav button.on:not(.main) svg{background:rgba(118,203,244,.16)} }
+
+/* historique : pastilles reliées par une ligne de temps */
+.hday .card{position:relative}
+@media (min-width:761px){
+  .hrow{position:relative}
+  .hrow .dl{position:relative;z-index:1;border-radius:20px!important}
+  .hday .card::before{content:"";position:absolute;left:111px;top:18px;bottom:18px;width:2px;background:var(--line);border-radius:1px}
+}
+@media (max-width:760px){
+  .hrow .dl{border-radius:20px!important;height:30px!important}
+  .hday .card::before{content:"";position:absolute;left:31px;top:22px;bottom:22px;width:2px;background:var(--line)}
+  .hrow .dl{position:relative;z-index:1}
+}
+.hd{position:sticky;top:0;z-index:3;padding:6px 4px;margin:0 0 6px!important;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@media (max-width:760px){ .hd{top:calc(65px + env(safe-area-inset-top))} }
 </style>
 </head>
 <body>
@@ -2193,7 +2232,7 @@ function renderFiche(){
   const lastOut=hist.find(h=>h.delta<0);
   $("#fiche").innerHTML=`
     <div class="fh-top"><span class="grab" aria-hidden="true"></span><button class="rowbtn fh-x" data-f="close" aria-label="Fermer la fiche">×</button></div>
-    <div class="fh-head">${badge(p.device,"xl2")}<div><span class="hint">${esc(p.device||"Sans machine")}</span><h2>${esc(p.name)}</h2></div></div>
+    <div class="fh-head" style="--mc:${mcol(p.device)}">${badge(p.device,"xl2")}<div><span class="hint">${esc(p.device||"Sans machine")}</span><h2>${esc(p.name)}</h2></div></div>
     <div class="fh-ref"><span class="mono">${esc(p.reference)}</span><button class="lnk" data-f="copy">Copier</button><span style="flex:1"></span>${tag(p)}</div>
     <div class="fh-stock"><div><small>En stock</small><b class="${lv}">${q}</b></div>
       <button class="qbtn out w big" data-f="dec" aria-label="Sortie de 1">−</button><button class="qbtn in w big" data-f="inc" aria-label="Entrée de 1">+</button></div>

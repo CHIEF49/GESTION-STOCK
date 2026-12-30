@@ -96,3 +96,10 @@ Au comptoir, la section « Kits d'intervention » regroupe les pièces d'une int
 Dans la fiche d'une pièce : « Ajouter une photo » (appareil photo sur téléphone). Une vignette s'affiche dans les listes ; la photo en grand (collection `photos`) se charge à l'ouverture de la fiche, et s'agrandit au toucher.
 
 Ces deux fonctions demandent les règles `kits` et `photos` dans Firestore (voir `firestore.rules`).
+
+## Recherche, confirmations, intervention en cours
+
+- La recherche tolère les fautes et les mots incomplets (« pomp hed » trouve « Pump Head », « hemoglobn » trouve « Hemoglobin… »).
+- Chaque entrée ou sortie validée affiche une coche animée (rouge pour une sortie, verte pour une entrée) et fait vibrer le téléphone.
+- Une sortie de plus de 5 pièces d'un coup, ou qui met une pièce en rupture, demande une confirmation (aussi pour les kits).
+- Au comptoir, après une sortie « Maintenance/Intervention », un bandeau « Intervention en cours » garde le code client et la liste des pièces sorties. Le code reste prérempli pour les pièces suivantes ; « Terminer » le vide pour le client suivant (fin automatique après 8 h sans sortie).

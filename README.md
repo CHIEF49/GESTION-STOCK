@@ -76,3 +76,13 @@ Dans **Machines**, touchez la pastille de la machine (icône appareil photo) pou
 ## Stock mini (alerte)
 
 Dans la fiche d'une pièce (bouton Modifier), le champ **Stock mini** déclenche l'alerte « Stock bas » dès que la quantité descend à ce niveau. La pièce apparaît alors dans « À réapprovisionner » avec une quantité conseillée à commander (de quoi revenir au double du stock mini). Avec 0, l'alerte ne se déclenche qu'en rupture.
+
+## Favoris
+
+L'étoile à côté d'une pièce (liste ou fiche) la met en favori pour tout l'atelier. Les favoris s'affichent en premier au comptoir et ont leur filtre dans Pièces.
+
+## Réglages (roue dentée)
+
+- **Apparence** : automatique, clair ou sombre (choix propre à chaque appareil).
+- **Stock mini conseillé** : propose un stock mini d'après la consommation moyenne d'un mois (sorties des 90 derniers jours, hors corrections). On coche, on ajuste, on applique.
+- **Sauvegardes** : une copie automatique par jour est gardée sur l'appareil (7 jours). Chaque semaine, l'accueil propose de télécharger un fichier de sauvegarde complet (pièces, mouvements, photos) : c'est la vraie sauvegarde, à garder en lieu sûr. « Restaurer » remet les pièces dans l'état du fichier ou de la copie choisie.

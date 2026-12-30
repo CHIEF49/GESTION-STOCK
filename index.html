@@ -1022,6 +1022,52 @@ body.on-pieces .foot-imp{display:block}
 @media (prefers-color-scheme:dark){ html:not([data-theme=light]) .star.big.on{background:#3a2f17;border-color:#6b5420;color:#f2c46b} html:not([data-theme=light]) .sw{border-color:#3a3a58} } html[data-theme=dark] .star.big.on{background:#3a2f17;border-color:#6b5420;color:#f2c46b} html[data-theme=dark] .sw{border-color:#3a3a58} 
 
 html[data-theme=light]{color-scheme:light} html[data-theme=dark]{color-scheme:dark}
+
+/* =================== Kits & photos =================== */
+.mb.pth{background:#fff;border:1px solid var(--line)}
+.mb.pth img{object-fit:cover!important;width:100%;height:100%}
+.fh-photo{position:relative;border-radius:18px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+.fh-img{display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in}
+.fh-img img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.fh-phb{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
+.fh-phb .btn{background:color-mix(in srgb,var(--panel) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:inline-flex;align-items:center;gap:6px}
+.fh-addph{display:flex;align-items:center;gap:14px;width:100%;border:2px dashed var(--line);border-radius:16px;background:none;padding:14px 16px;cursor:pointer;color:var(--ink);text-align:left}
+.fh-addph:hover{border-color:var(--sky);background:var(--sky-soft)}
+.fh-addph svg{width:26px;height:26px;color:var(--navy);flex:none}
+.fh-addph span{display:flex;flex-direction:column} .fh-addph small{color:var(--muted);font-size:12.5px}
+.lightbox{position:fixed;inset:0;z-index:60;background:rgba(10,10,25,.92);display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out;animation:vin .15s ease-out}
+.lightbox img{max-width:100%;max-height:calc(100vh - 90px);border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb-x{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
+.lb-t{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#fff;font-weight:600}
+.lbl-kit{display:flex;align-items:center;gap:6px} .lbl-kit svg{width:15px;height:15px;color:var(--navy)}
+.lbl-kit .lnk{margin-left:auto;text-transform:none;letter-spacing:0;font-size:13px}
+.kits{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.kitc{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:12px 14px;cursor:pointer;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.kitc:hover{border-color:var(--sky);box-shadow:var(--lift)} .kitc.on{border-color:var(--navy);box-shadow:0 0 0 3px var(--sky-soft)}
+.kitc b{font-weight:700;font-size:14.5px;line-height:1.25}
+.kitc small{color:var(--muted);font-size:12.5px}
+.kb{display:flex;gap:3px;min-height:22px}
+.kb .mb{width:22px!important;height:22px!important;min-width:22px;font-size:8px;border-radius:6px}
+.ks{color:var(--bad)!important;font-style:normal;font-weight:600}
+.kit-hint{margin:0 0 4px}
+.kit-ic{width:48px;height:48px;border-radius:14px;background:var(--sky-soft);color:var(--navy);display:grid;place-items:center;flex:none}
+.kit-ic svg{width:24px;height:24px}
+.kit-items{display:flex;flex-direction:column;gap:4px}
+.kit-it{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--bg)}
+.kit-it.off{opacity:.55}
+.kit-it .t{flex:1;min-width:0;display:flex;flex-direction:column}
+.kit-it .t b{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kit-it .t>span{font-size:12.5px;color:var(--muted)}
+.kq{display:flex;align-items:center;gap:6px}
+.kq button{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:17px;cursor:pointer}
+.kq b{min-width:20px;text-align:center;font-family:Manrope,Inter,sans-serif;font-size:16px}
+.kit-mlist{display:flex;flex-direction:column;gap:6px;margin:10px 0;max-height:50vh;overflow-y:auto}
+.kit-m{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px}
+.kit-m .t{flex:1;min-width:0;display:flex;flex-direction:column} .kit-m small{color:var(--muted);font-size:12.5px}
+#ke-items{margin-top:6px}
+@media (max-width:760px){ .kits{grid-template-columns:repeat(2,minmax(0,1fr))} .fh-img img{aspect-ratio:16/10} }
+
+.fiche>*{flex-shrink:0}
 </style>
 </head>
 <body>
@@ -1271,7 +1317,7 @@ let curMachine = "";
 // Machines affichées même si aucune pièce ne leur est encore rattachée
 // (le nom doit être identique au champ « Appareil » des pièces).
 const MACHINES_EN_PLUS = ["KBIO 5", "KBIO 7", "KHEMA 6", "eKCELL-IA"];
-const cpt = { sel:null, dir:-1, n:1, r:"maintenance", code:"", q:"" };
+const cpt = { sel:null, kit:null, kq:{}, dir:-1, n:1, r:"maintenance", code:"", q:"" };
 
 /* ---------- utils ---------- */
 let toastT;
@@ -1294,6 +1340,10 @@ let mPhotos={}, mPhotosBlocked=false;
 const MPHOTO={"AiA 360":"images/machines/aia-360.jpg","eKCELL-IA":"images/machines/ekcell-ia.jpg","KBIO 5":"images/machines/kbio-5.jpg","KBIO 6":"images/machines/kbio-6.jpg","KBIO 7":"images/machines/kbio-7.jpg","KHEMA 6":"images/machines/khema-6.jpg","PROVET":"images/machines/provet.jpg","KBIO 4":"images/machines/kbio-4.jpg","KHEMA4":"images/machines/khema4.jpg"};
 function mphoto(d){ return mPhotos[d] || MPHOTO[d] || ""; }
 function mid(d){ return String(d||"").replace(/[\/#?\[\]]/g,"_").slice(0,200)||"_"; }
+function pbadge(p, size){
+  if(p && p.thumb) return `<span class="mb ph pth${size?" "+size:""}" title="${esc(p.name||"")}" aria-hidden="true"><img src="${p.thumb}" alt="" loading="lazy"></span>`;
+  return badge(p?p.device:"", size);
+}
 function badge(d, size){
   const ph=mphoto(d);
   if(ph) return `<span class="mb ph${size?" "+size:""}" title="${esc(d||"")}" aria-hidden="true"><img src="${ph}" alt=""></span>`;
@@ -1368,7 +1418,7 @@ function askReason(p, delta){
   if(delta<0 && (+p.quantity||0)<=0) return toast("Stock déjà à zéro.");
   const dir=delta<0?-1:1, st={r:defaultReason(dir), code:lastCode};
   openModal(`<h2>${dir<0?"Sortie":"Entrée"} de ${Math.abs(delta)} · motif</h2>
-    <p class="hint" style="margin-top:-8px">${badge(p.device,"xs")} ${esc(p.name)} <span class="mono">${esc(p.reference)}</span> · stock ${+p.quantity||0} → <b>${Math.max(0,(+p.quantity||0)+delta)}</b></p>
+    <p class="hint" style="margin-top:-8px">${pbadge(p,"xs")} ${esc(p.name)} <span class="mono">${esc(p.reference)}</span> · stock ${+p.quantity||0} → <b>${Math.max(0,(+p.quantity||0)+delta)}</b></p>
     <form id="f">${reasonBlock(st.r, st.code, dir)}
       <p class="hint" id="r-err" role="alert" style="color:var(--bad);min-height:1.2em;margin:4px 0 0"></p>
       <div class="mfoot"><button type="button" class="btn" id="cancel">Annuler</button><button class="btn primary w">Valider ${dir<0?"la sortie":"l'entrée"}</button></div>
@@ -1432,7 +1482,7 @@ function renderDash(){
   if(!loaded.pieces) $("#d-todo").innerHTML=`<div class="empty">${loadErr||"Chargement du stock…"}</div>`;
   else if(!todo.length) $("#d-todo").innerHTML=`<div class="ok-banner">${n?"Rien à réapprovisionner : aucune rupture ni stock bas.":"Aucune pièce pour l'instant. Ajoutez-en une ou importez un fichier JSON."}</div>`;
   else $("#d-todo").innerHTML = todo.map(p=>`<div class="trow lv-${low(p)}" data-id="${esc(p._id)}">
-      ${badge(p.device,"lg")}
+      ${pbadge(p,"lg")}
       <div class="t"><b>${esc(p.name)}</b><span><span class="mono">${esc(p.reference)}</span> · ${esc(p.device||"—")}${p.location?" · "+esc(p.location):""}</span></div>
       <span class="tord"><small>Stock ${+p.quantity||0}${+p.min?" / mini "+(+p.min):""}</small><b>À commander : ${toOrder(p)}</b></span>
       ${tag(p)}
@@ -1453,7 +1503,7 @@ function renderDash(){
   const maxP=topP.length?topP[0][1]:1;
   const cl={}; recent.forEach(h=>{ if(raisonOf(h)==="maintenance"&&h.clientCode){ const c=cl[h.clientCode]||(cl[h.clientCode]={n:0,q:0}); c.n++; c.q+=Math.abs(h.delta); } });
   const topC=Object.entries(cl).sort((a,b)=>b[1].q-a[1].q||b[1].n-a[1].n).slice(0,5);
-  $("#d-conso").innerHTML = `<div><h3 class="lbl">Pièces les plus sorties</h3>${topP.length?topP.map(([p,n])=>`<button class="crow" data-id="${esc(p._id)}">${badge(p.device,"sm")}<span class="t"><b>${esc(p.name)}</b><span class="bar"><i style="width:${Math.round(n/maxP*100)}%;background:${mcol(p.device)}"></i></span></span><span class="cn">${n}</span></button>`).join(""):`<p class="hint">Aucune sortie sur les 30 derniers jours.</p>`}</div>
+  $("#d-conso").innerHTML = `<div><h3 class="lbl">Pièces les plus sorties</h3>${topP.length?topP.map(([p,n])=>`<button class="crow" data-id="${esc(p._id)}">${pbadge(p,"sm")}<span class="t"><b>${esc(p.name)}</b><span class="bar"><i style="width:${Math.round(n/maxP*100)}%;background:${mcol(p.device)}"></i></span></span><span class="cn">${n}</span></button>`).join(""):`<p class="hint">Aucune sortie sur les 30 derniers jours.</p>`}</div>
     <div><h3 class="lbl">Interventions par client</h3>${topC.length?topC.map(([c,v])=>`<button class="crow" data-code="${esc(c)}"><span class="cc mono">${esc(c)}</span><span class="t"><b>${v.n} intervention${v.n>1?"s":""}</b><span>${v.q} pièce${v.q>1?"s":""} utilisée${v.q>1?"s":""}</span></span><span class="chev" aria-hidden="true">›</span></button>`).join(""):`<p class="hint">Les sorties « Maintenance/Intervention » apparaîtront ici, regroupées par code client.</p>`}</div>`;
 
   const bk=$("#d-backup");
@@ -1528,7 +1578,7 @@ function renderPieces(){
   body.closest("table").classList.toggle("grouped", grouped);
   body.innerHTML = list.map(p=>`${grouped&&p.device!==lastDev?grpRow(lastDev=p.device):""}<tr data-id="${esc(p._id)}" class="lv-${low(p)}">
       <td class="mono c-ref">${esc(p.reference)}<span class="show-m">${p.device?" · "+esc(p.device):""}${p.location?" · "+esc(p.location):""}</span></td>
-      <td class="c-name"><span class="nmw">${badge(p.device,"sm")}<span>${esc(p.name)}</span><button class="star ${p.fav?"on":""}" data-a="fav" aria-pressed="${!!p.fav}" aria-label="${p.fav?"Retirer des favoris":"Ajouter aux favoris"}" title="${p.fav?"Retirer des favoris":"Ajouter aux favoris"}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="currentColor"/></svg></button></span>${p.note?`<div class="hint" style="font-weight:400">${esc(p.note)}</div>`:""}</td>
+      <td class="c-name"><span class="nmw">${pbadge(p,"sm")}<span>${esc(p.name)}</span><button class="star ${p.fav?"on":""}" data-a="fav" aria-pressed="${!!p.fav}" aria-label="${p.fav?"Retirer des favoris":"Ajouter aux favoris"}" title="${p.fav?"Retirer des favoris":"Ajouter aux favoris"}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="currentColor"/></svg></button></span>${p.note?`<div class="hint" style="font-weight:400">${esc(p.note)}</div>`:""}</td>
       <td class="hide-m"><span class="dev"><i class="dot" style="background:${mcol(p.device)}"></i>${esc(p.device||"—")}</span></td>
       <td class="hide-m mono" style="color:var(--muted)">${esc(p.location||"—")}</td>
       <td class="c-qty">${qtyCtl(p)}</td>
@@ -1626,7 +1676,7 @@ function renderMachines(){
           <button class="qbtn in w" data-a="inc" aria-label="Entrée de 1">+</button></div>
       </article>`;}).join("")}</div>
     ${shared.length?`<h2 class="sec" style="margin-top:6px">Même référence sur d'autres machines</h2>
-    <div class="grid-cards">${shared.map(p=>`<div class="mini" data-id="${esc(p._id)}">${badge(p.device,"sm")}
+    <div class="grid-cards">${shared.map(p=>`<div class="mini" data-id="${esc(p._id)}">${pbadge(p,"sm")}
       <div class="t"><div style="font-weight:600">${esc(p.name)}</div><div class="hint">${esc(p.device)} · <span class="mono">${esc(p.location||p.reference)}</span></div></div>
       <span class="qv" style="font-weight:800">${+p.quantity||0}</span></div>`).join("")}</div>`:""}`;
   $("#m-add").onclick=()=>openPiece(null, curMachine);
@@ -1651,6 +1701,9 @@ function renderComptoir(focusSearch){
   const list = q ? pieces.filter(p=>norm(p.reference+" "+p.name+" "+p.device+" "+(p.location||"")+" "+(p.note||"")).includes(q)).slice(0,14) : recentPieces(8+favs.length).filter(p=>!p.fav).slice(0,8);
   const sel = cpt.sel && byId(cpt.sel);
   if(cpt.sel && !sel) cpt.sel=null;
+  const kit = !sel && cpt.kit ? kits.find(k=>k.id===cpt.kit) : null;
+  if(cpt.kit && !kit) cpt.kit=null;
+  const open = !!(sel||kit);
   const avail = sel ? (+sel.quantity||0) : 0;
   const after = sel ? (cpt.dir<0 ? Math.max(0,avail-cpt.n) : avail+cpt.n) : 0;
   root.innerHTML = `
@@ -1664,16 +1717,21 @@ function renderComptoir(focusSearch){
       <label class="sr" for="c-q">Rechercher une pièce</label>
       <input id="c-q" type="search" placeholder="Référence, désignation, machine…" value="${esc(cpt.q)}" autocomplete="off">
     </div>
+    ${!q?`<div class="lbl lbl-kit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></svg>Kits d'intervention<button class="lnk" data-kits="1">${kits.length?"Gérer":"Créer un kit"}</button></div>
+    ${kits.length?`<div class="kits">${kits.map(k=>{ const its=kitItems(k), short=its.filter(x=>x.p&&(+x.p.quantity||0)<x.n).length;
+      return `<button class="kitc ${kit&&kit.id===k.id?"on":""}" data-kit="${esc(k.id)}"><span class="kb">${[...new Set(its.map(x=>x.p&&x.p.device).filter(Boolean))].slice(0,3).map(d=>badge(d,"xs")).join("")}</span>
+        <b>${esc(k.name)}</b><small>${its.length} pièce${its.length>1?"s":""}${short?` · <i class="ks">${short} en manque</i>`:""}</small></button>`; }).join("")}</div>`
+      :`<p class="hint kit-hint">Regroupez les pièces d'une intervention type (entretien annuel, révision…) pour les sortir d'un coup.</p>`}`:""}
     ${favs.length?`<div class="lbl lbl-fav"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="currentColor"/></svg>Favoris</div><div class="plist">${favs.map(pickBtn).join("")}</div>`:""}
     <div class="lbl">${q?`Résultats (${list.length})`:"Pièces utilisées récemment"}</div>
     <div class="plist">${list.length?list.map(p=>{const lv=low(p);return `<button class="pick ${sel&&p._id===sel._id?"on":""}" data-p="${esc(p._id)}">
-        ${badge(p.device)}<span class="t"><b>${esc(p.name)}</b><span class="mono" style="color:var(--muted)">${esc(p.reference)}${p.device?" · "+esc(p.device):""}${p.location?" · "+esc(p.location):""}</span></span>
+        ${pbadge(p)}<span class="t"><b>${esc(p.name)}</b><span class="mono" style="color:var(--muted)">${esc(p.reference)}${p.device?" · "+esc(p.device):""}${p.location?" · "+esc(p.location):""}</span></span>
         <span class="qv ${lv}">${+p.quantity||0}</span></button>`;}).join(""):`<div class="hint">${q?"Aucune pièce ne correspond.":"Aucun mouvement récent : cherchez une pièce ci-dessus."}</div>`}</div>
   </div>
-  ${sel?`<div class="cpt-scrim" data-close="1"></div>`:""}
-  <div class="cpt-r ${sel?"open":""}" ${sel?'role="dialog" aria-label="Saisie du mouvement"':""}>
-    ${sel?`
-    <div class="cp-h"><span class="grab" aria-hidden="true"></span>${badge(sel.device,"lg")}
+  ${open?`<div class="cpt-scrim" data-close="1"></div>`:""}
+  <div class="cpt-r ${open?"open":""}" ${open?'role="dialog" aria-label="Saisie du mouvement"':""}>
+    ${kit?kitPanel(kit):sel?`
+    <div class="cp-h"><span class="grab" aria-hidden="true"></span>${pbadge(sel,"lg")}
       <div class="t"><b>${esc(sel.name)}</b><span class="mono">${esc(sel.reference)}${sel.device?" · "+esc(sel.device):""}</span></div>
       <button class="rowbtn cp-x" data-close="1" aria-label="Fermer">×</button></div>
     <div class="cp-dir ${cpt.dir<0?"out":"in"}">${cpt.dir<0?"Sortie":"Entrée"} · stock ${avail} → <b>${after}</b></div>
@@ -1688,21 +1746,26 @@ function renderComptoir(focusSearch){
     :`<div class="cpt-empty"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg><b>Choisissez une pièce</b><span>Touchez une pièce dans la liste pour saisir ${cpt.dir<0?"une sortie":"une entrée"}.</span></div>`}
   </div>`;
   applyWrite();
-  document.body.classList.toggle("cpt-open", !!sel);
-  if(sel){ if(!cpt.code && lastCode) cpt.code=lastCode; wireReason($("#c-reason"), cpt, null); }
+  document.body.classList.toggle("cpt-open", open);
+  if(open){ if(!cpt.code && lastCode) cpt.code=lastCode; wireReason($("#c-reason"), cpt, null); }
   if(focusSearch){ const i=$("#c-q"); i.focus(); i.setSelectionRange(i.value.length,i.value.length); }
 }
 $("#c-root").addEventListener("input", e=>{
   if(e.target.id==="c-q"){ cpt.q=e.target.value; cpt.sel=null; renderComptoir(true); }
 });
 function pickBtn(p){ const lv=low(p), sel=cpt.sel; return `<button class="pick ${sel===p._id?"on":""}" data-p="${esc(p._id)}">
-  ${badge(p.device)}<span class="t"><b>${esc(p.name)}</b><span class="mono" style="color:var(--muted)">${esc(p.reference)}${p.device?" · "+esc(p.device):""}${p.location?" · "+esc(p.location):""}</span></span>
+  ${pbadge(p)}<span class="t"><b>${esc(p.name)}</b><span class="mono" style="color:var(--muted)">${esc(p.reference)}${p.device?" · "+esc(p.device):""}${p.location?" · "+esc(p.location):""}</span></span>
   <span class="qv ${lv}">${+p.quantity||0}</span></button>`; }
 function isPhone(){ return window.matchMedia("(max-width:760px)").matches; }
 $("#c-root").addEventListener("click", async e=>{
-  if(e.target.closest("[data-close]")){ cpt.sel=null; return renderComptoir(); }
+  if(e.target.closest("[data-close]")){ cpt.sel=null; cpt.kit=null; return renderComptoir(); }
   const t=e.target.closest("button"); if(!t) return;
-  if(t.dataset.p){ cpt.sel = cpt.sel===t.dataset.p && !isPhone() ? cpt.sel : t.dataset.p; cpt.n=1; return renderComptoir(); }
+  if(t.dataset.kits) return openKits();
+  if(t.dataset.kit){ const k=kits.find(x=>x.id===t.dataset.kit); if(!k) return; cpt.kit=k.id; cpt.sel=null; cpt.r="maintenance";
+    cpt.kq={}; kitItems(k).forEach(x=>{ if(x.p) cpt.kq[x.p._id]=Math.min(x.n, +x.p.quantity||0); }); return renderComptoir(); }
+  if(t.dataset.kq){ const id=t.dataset.kq, p=byId(id); if(!p) return; cpt.kq[id]=Math.max(0,Math.min(+p.quantity||0,(cpt.kq[id]||0)+(+t.dataset.kd))); return renderComptoir(); }
+  if(t.id==="k-ok") return validateKit();
+  if(t.dataset.p){ cpt.kit=null; cpt.sel = cpt.sel===t.dataset.p && !isPhone() ? cpt.sel : t.dataset.p; cpt.n=1; return renderComptoir(); }
   if(t.dataset.dir){ cpt.dir=+t.dataset.dir; cpt.r=defaultReason(cpt.dir); return renderComptoir(); }
   if(t.dataset.n){ cpt.n=Math.max(1,cpt.n+(+t.dataset.n)); return renderComptoir(); }
   if(t.id==="c-ok"){
@@ -1724,7 +1787,7 @@ function histList(){
   const q=norm($("#h-q").value);
   return mvts.filter(h=>(!hR||raisonOf(h)===hR) && (!q||norm(h.reference+" "+h.name+" "+h.motif+" "+(h.clientCode||"")).includes(q)));
 }
-function motifLabel(h){ const r=raisonOf(h); return r==="maintenance"?"Maintenance/Intervention":(h.motif||(h.delta>0?"Entrée":"Sortie")); }
+function motifLabel(h){ const r=raisonOf(h); return (r==="maintenance"?"Maintenance/Intervention":(h.motif||(h.delta>0?"Entrée":"Sortie")))+(h.kit?" · Kit "+h.kit:""); }
 function renderHist(){
   const list=histList();
   if(!list.length){ $("#h-list").innerHTML=`<div class="card empty">${mvts.length?"Aucun mouvement ne correspond à ces filtres.":"Aucun mouvement enregistré pour l'instant. Chaque entrée ou sortie de stock apparaîtra ici."}</div>`; return; }
@@ -1739,7 +1802,7 @@ function renderHist(){
       return `<div class="hrow">
         <span class="hh mono">${new Date(h.at).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}</span>
         <span class="dl ${h.delta>0?"in":"out"}">${h.delta>0?"+":"−"}${Math.abs(h.delta)}</span>
-        ${badge(p?p.device:"","sm")}
+        ${(p?pbadge(p,"sm"):badge("","sm"))}
         <button type="button" class="hp" ${p?`data-pid="${esc(p._id)}"`:"disabled"}><b>${esc(h.name)}</b><span class="mono">${esc(h.reference)}</span></button>
         <span class="mtag m-${r||"old"}">${esc(motifLabel(h))}</span>
         ${h.clientCode?`<button type="button" class="cc mono" data-code="${esc(h.clientCode)}" title="Voir tous les mouvements de ce client">${esc(h.clientCode)}</button>`:`<span class="cc-none"></span>`}
@@ -2195,7 +2258,7 @@ function openMvt(p, startDir){
   let dir=startDir||-1;
   const st={r:defaultReason(dir), code:lastCode};
   openModal(`<h2>Mouvement de stock</h2>
-  <p class="hint" style="margin-top:-8px">${badge(p.device,"xs")} <span class="mono">${esc(p.reference)}</span> — ${esc(p.name)} · stock actuel : <b>${+p.quantity||0}</b></p>
+  <p class="hint" style="margin-top:-8px">${pbadge(p,"xs")} <span class="mono">${esc(p.reference)}</span> — ${esc(p.name)} · stock actuel : <b>${+p.quantity||0}</b></p>
   <form id="f">
     <div class="seg"><button type="button" data-d="-1" class="out ${dir<0?"on":""}">Sortie</button><button type="button" data-d="1" class="in ${dir>0?"on":""}">Entrée</button></div>
     <div class="fld"><label for="m-n">Quantité</label><input id="m-n" name="n" type="number" min="1" step="1" value="1" required></div>
@@ -2236,6 +2299,108 @@ async function copyCsv(text){
 }
 $("#p-csv").onclick=()=>copyCsv(csv(filteredPieces(),[["reference","Référence"],["name","Désignation"],["device","Appareil"],["quantity","Quantité"],["location","Emplacement"],["note","Note"]]));
 
+/* ---------- kits d'intervention ---------- */
+let kits=[], kitsBlocked=false;
+function kitItems(k){ return (k.items||[]).map(it=>({p:byId(it.id), n:Math.max(1,+it.n||1)})).filter(x=>x.p); }
+function kitPanel(k){
+  const its=kitItems(k), tot=its.reduce((s,x)=>s+(cpt.kq[x.p._id]||0),0);
+  return `<div class="cp-h"><span class="grab" aria-hidden="true"></span><span class="kit-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></svg></span>
+      <div class="t"><b>${esc(k.name)}</b><span>Kit · ${its.length} pièce${its.length>1?"s":""}</span></div>
+      <button class="rowbtn cp-x" data-close="1" aria-label="Fermer">×</button></div>
+    <div class="cp-dir out">Sortie du kit · ${tot} pièce${tot>1?"s":""}</div>
+    <div class="kit-items">${its.map(x=>{ const q=+x.p.quantity||0, v=cpt.kq[x.p._id]||0, short=q<x.n;
+      return `<div class="kit-it ${v?"":"off"}">${pbadge(x.p,"sm")}<span class="t"><b>${esc(x.p.name)}</b><span class="${short?"ks":""}">stock ${q}${short?` · prévu ${x.n}, stock insuffisant`:` → ${q-v}`}</span></span>
+        <span class="kq"><button data-kq="${esc(x.p._id)}" data-kd="-1" aria-label="Moins">−</button><b>${v}</b><button data-kq="${esc(x.p._id)}" data-kd="1" aria-label="Plus">+</button></span></div>`; }).join("")}</div>
+    <div class="lbl">Motif</div>
+    <div id="c-reason">${reasonBlock(cpt.r, cpt.code||lastCode, -1)}</div>
+    <button class="btn primary big w" id="k-ok" ${tot?"":"disabled"}>Sortir le kit (${tot} pièce${tot>1?"s":""})</button>`;
+}
+function validateKit(){
+  const k=kits.find(x=>x.id===cpt.kit); if(!k||!db||!canWrite) return;
+  const err=reasonError(cpt); if(err){ toast(err); const i=$("#r-code"); if(i&&cpt.r==="maintenance") i.focus(); return; }
+  const done=[], at=Date.now();
+  kitItems(k).forEach(x=>{ const n=cpt.kq[x.p._id]||0, before=+x.p.quantity||0; if(!n||n>before) return;
+    const after=before-n, mid=uid(); x.p.quantity=after; done.push({p:x.p,before,mid});
+    db.doc("pieces/"+x.p._id).update({quantity:after}).catch(writeErr);
+    db.collection("mouvements").doc(mid).set({pieceId:x.p._id, reference:x.p.reference||"", name:x.p.name||"", delta:-n, qtyAfter:after,
+      motif:motifText(cpt.r, cpt.code), raison:cpt.r, clientCode:cpt.r==="maintenance"?cpt.code:"", kit:k.name, at}).catch(writeErr); });
+  if(!done.length) return toast("Aucune pièce à sortir.");
+  if(cpt.r==="maintenance"){ lastCode=cpt.code; try{ localStorage.setItem("dernier-code-client",lastCode); }catch{} }
+  cpt.kit=null; renderAll();
+  toast(`Kit « ${k.name} » sorti : ${done.length} pièce${done.length>1?"s":""} · ${motifText(cpt.r,cpt.code)}`, ()=>{
+    done.forEach(d=>{ const cur=byId(d.p._id)||d.p; cur.quantity=d.before; db.doc("pieces/"+d.p._id).update({quantity:d.before}).catch(writeErr); db.doc("mouvements/"+d.mid).delete().catch(writeErr); });
+    renderAll(); toast("Sortie du kit annulée.");
+  });
+}
+function kitRulesHelp(){ toast("Kit non enregistré : ajoutez la règle « kits » dans Firestore (voir le README)."); }
+function openKits(){
+  openModal(`<h2>Kits d'intervention</h2>
+    <p class="hint">Un kit regroupe les pièces d'une intervention type. Au comptoir, il se sort en une fois, avec le motif et le code client.</p>
+    <div class="kit-mlist">${kits.length?kits.map(k=>`<div class="kit-m"><span class="t"><b>${esc(k.name)}</b><small>${kitItems(k).map(x=>`${x.n} × ${esc(x.p.name)}`).join(" · ")||"Aucune pièce"}</small></span>
+      <button class="btn sm" data-ke="${esc(k.id)}">Modifier</button></div>`).join(""):`<div class="empty">Aucun kit pour l'instant.</div>`}</div>
+    <div class="mfoot"><button class="btn" id="cancel">Fermer</button><button class="btn primary" id="k-new">+ Nouveau kit</button></div>`);
+  $("#cancel").onclick=closeModal; $("#k-new").onclick=()=>editKit(null);
+  document.querySelectorAll("#modal [data-ke]").forEach(b=>b.onclick=()=>editKit(kits.find(k=>k.id===b.dataset.ke)));
+}
+function editKit(k){
+  const st={ name:k?k.name:"", items:k?(k.items||[]).filter(it=>byId(it.id)).map(it=>({id:it.id,n:Math.max(1,+it.n||1)})):[], q:"" };
+  const draw=()=>{
+    const q=norm(st.q), res=q?pieces.filter(p=>!st.items.some(i=>i.id===p._id)&&norm(p.reference+" "+p.name+" "+p.device).includes(q)).slice(0,6):[];
+    $("#ke-items").innerHTML = st.items.length?st.items.map((it,i)=>{ const p=byId(it.id); return `<div class="kit-it">${pbadge(p,"sm")}<span class="t"><b>${esc(p.name)}</b><span class="mono">${esc(p.reference)} · ${esc(p.device||"")}</span></span>
+      <span class="kq"><button type="button" data-i="${i}" data-d="-1" aria-label="Moins">−</button><b>${it.n}</b><button type="button" data-i="${i}" data-d="1" aria-label="Plus">+</button></span>
+      <button type="button" class="rowbtn" data-rm="${i}" aria-label="Retirer">×</button></div>`; }).join(""):`<p class="hint">Ajoutez des pièces avec la recherche ci-dessous.</p>`;
+    $("#ke-res").innerHTML = res.map(p=>`<button type="button" class="pick" data-add="${esc(p._id)}">${pbadge(p,"sm")}<span class="t"><b>${esc(p.name)}</b><span class="mono" style="color:var(--muted)">${esc(p.reference)} · ${esc(p.device||"")}</span></span><span class="qv">+</span></button>`).join("") || (q?`<p class="hint">Aucune pièce ne correspond.</p>`:"");
+  };
+  openModal(`<h2>${k?"Modifier le kit":"Nouveau kit"}</h2>
+    <div class="fld"><label for="ke-name">Nom du kit</label><input id="ke-name" value="${esc(st.name)}" placeholder="ex. Entretien annuel KHEMA4" maxlength="80"></div>
+    <div class="lbl" style="margin-top:12px">Pièces du kit</div>
+    <div id="ke-items" class="kit-items"></div>
+    <div class="search" style="margin-top:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <label class="sr" for="ke-q">Ajouter une pièce</label><input id="ke-q" type="search" placeholder="Ajouter une pièce : référence, désignation…" autocomplete="off"></div>
+    <div id="ke-res" class="plist" style="margin-top:6px"></div>
+    <div class="mfoot">${k?`<button class="btn danger" id="ke-del" style="margin-right:auto">Supprimer</button>`:""}<button class="btn" id="cancel">Annuler</button><button class="btn primary" id="ke-ok">Enregistrer</button></div>`);
+  draw();
+  $("#ke-q").oninput=e=>{ st.q=e.target.value; draw(); };
+  $("#ke-name").oninput=e=>{ st.name=e.target.value; };
+  const kclick = e=>{ const b=e.target.closest("button"); if(!b) return;
+    if(b.dataset.add){ st.items.push({id:b.dataset.add,n:1}); st.q=""; $("#ke-q").value=""; draw(); $("#ke-q").focus(); }
+    else if(b.dataset.rm!==undefined){ st.items.splice(+b.dataset.rm,1); draw(); }
+    else if(b.dataset.i!==undefined){ const it=st.items[+b.dataset.i]; it.n=Math.max(1,it.n+(+b.dataset.d)); draw(); } };
+  $("#ke-items").onclick=kclick; $("#ke-res").onclick=kclick;
+  $("#cancel").onclick=openKits;
+  $("#ke-ok").onclick=()=>{
+    const name=st.name.trim(); if(!name) return toast("Donnez un nom au kit."); if(!st.items.length) return toast("Ajoutez au moins une pièce.");
+    const id=k?k.id:uid(), data={name, items:st.items, at:Date.now()};
+    const i=kits.findIndex(x=>x.id===id); if(i>=0) kits[i]={id,...data}; else kits.push({id,...data});
+    kits.sort((a,b)=>a.name.localeCompare(b.name,"fr"));
+    db.collection("kits").doc(id).set(data).catch(err=>{ if(err&&err.code==="permission-denied") kitRulesHelp(); else writeErr(err); });
+    openKits(); renderAll(); toast(`Kit « ${name} » enregistré.`);
+  };
+  const del=$("#ke-del"); if(del) del.onclick=()=>{ kits=kits.filter(x=>x.id!==k.id); db.doc("kits/"+k.id).delete().catch(writeErr); openKits(); renderAll(); toast(`Kit « ${k.name} » supprimé.`); };
+}
+
+/* ---------- photos des pièces ---------- */
+const fullPh={};
+async function savePiecePhoto(p, file){
+  if(!db) return;
+  let full, thumb; try{ [full,thumb]=await Promise.all([shrinkImage(file,900), shrinkImage(file,160)]); }catch{ return toast("Image illisible."); }
+  p.thumb=thumb; fullPh[p._id]=full; renderAll();
+  db.doc("pieces/"+p._id).update({thumb}).catch(writeErr);
+  db.doc("photos/"+p._id).set({photo:full, at:Date.now()}).catch(err=>{ if(err&&err.code==="permission-denied") toast("Photo en grand non enregistrée : ajoutez la règle « photos » dans Firestore (voir le README)."); else writeErr(err); });
+  toast(`Photo de « ${p.name} » enregistrée.`);
+}
+function delPiecePhoto(p){
+  p.thumb=""; delete fullPh[p._id]; renderAll();
+  db.doc("pieces/"+p._id).update({thumb:""}).catch(writeErr); db.doc("photos/"+p._id).delete().catch(()=>{});
+  toast("Photo retirée.");
+}
+function viewPhoto(src, name){
+  const ov=document.createElement("div"); ov.className="lightbox"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-label","Photo de "+name);
+  ov.innerHTML=`<img src="${src}" alt="Photo de ${esc(name)}"><button class="lb-x" aria-label="Fermer">×</button><span class="lb-t">${esc(name)}</span>`;
+  const close=()=>{ ov.remove(); document.removeEventListener("keydown",k); }; const k=e=>{ if(e.key==="Escape"){ e.stopPropagation(); close(); } };
+  ov.onclick=close; document.addEventListener("keydown",k,true); document.body.appendChild(ov);
+}
+
 /* ---------- favoris ---------- */
 function toggleFav(p){
   if(!db) return; const v=!p.fav; p.fav=v; renderAll();
@@ -2251,7 +2416,7 @@ function openMinSugg(){
   openModal(`<h2>Stock mini conseillé</h2>
     <p class="hint">Calculé sur les sorties des 90 derniers jours (hors corrections) : la consommation moyenne d'un mois. Les pièces sorties une seule fois ne sont pas proposées. Vous pouvez ajuster chaque valeur avant d'appliquer.</p>
     ${rows.length?`<div class="sg-list">${rows.map(r=>`<label class="sg-row"><input type="checkbox" checked data-id="${esc(r.p._id)}">
-      ${badge(r.p.device,"sm")}<span class="t"><b>${esc(r.p.name)}</b><span>${r.o} sortie${r.o>1?"s":""} en 90 j · mini actuel ${+r.p.min||0}</span></span>
+      ${pbadge(r.p,"sm")}<span class="t"><b>${esc(r.p.name)}</b><span>${r.o} sortie${r.o>1?"s":""} en 90 j · mini actuel ${+r.p.min||0}</span></span>
       <input type="number" min="0" step="1" value="${r.sg}" aria-label="Stock mini conseillé pour ${esc(r.p.name)}"></label>`).join("")}</div>`
     :`<div class="empty">Rien à proposer : les stocks mini correspondent déjà à la consommation, ou il n'y a pas encore assez de sorties.</div>`}
     <div class="mfoot"><button class="btn" id="cancel">Fermer</button>${rows.length?`<button class="btn primary" id="sg-ok">Appliquer la sélection</button>`:""}</div>`);
@@ -2275,7 +2440,7 @@ function setTheme(t){
 const SNAP_KEY="sauvegardes-auto", DL_KEY="derniere-sauvegarde";
 function backupData(){
   return { app:"Atelier Fabien — Stock pièces", version:1, date:new Date().toISOString(),
-    pieces:pieces.map(p=>{ const o={_id:p._id}; ["reference","name","device","quantity","min","location","note","family","fav"].forEach(k=>{ if(p[k]!==undefined&&p[k]!=="") o[k]=p[k]; }); return o; }),
+    pieces:pieces.map(p=>{ const o={_id:p._id}; ["reference","name","device","quantity","min","location","note","family","fav","thumb"].forEach(k=>{ if(p[k]!==undefined&&p[k]!=="") o[k]=p[k]; }); return o; }),
     mouvements:mvts.map(h=>({...h})), machines:Object.keys(mPhotos).map(n=>({name:n, photo:mPhotos[n]})) };
 }
 function getSnaps(){ try{ return JSON.parse(localStorage.getItem(SNAP_KEY)||"[]"); }catch{ return []; } }
@@ -2434,7 +2599,11 @@ function renderFiche(){
   const lastOut=hist.find(h=>h.delta<0);
   $("#fiche").innerHTML=`
     <div class="fh-top"><span class="grab" aria-hidden="true"></span><button class="star big ${p.fav?"on":""}" data-f="fav" aria-pressed="${!!p.fav}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="currentColor"/></svg><span>${p.fav?"Favori":"Ajouter aux favoris"}</span></button><button class="rowbtn fh-x" data-f="close" aria-label="Fermer la fiche">×</button></div>
-    <div class="fh-head" style="--mc:${mcol(p.device)}">${badge(p.device,"xl2")}<div><span class="hint">${esc(p.device||"Sans machine")}</span><h2>${esc(p.name)}</h2></div></div>
+    <div class="fh-head" style="--mc:${mcol(p.device)}">${pbadge(p,"xl2")}<div><span class="hint">${esc(p.device||"Sans machine")}</span><h2>${esc(p.name)}</h2></div></div>
+    ${p.thumb?`<div class="fh-photo"><button class="fh-img" data-f="photo-view" aria-label="Agrandir la photo"><img id="fh-img" src="${fullPh[p._id]||p.thumb}" alt="Photo de ${esc(p.name)}"></button>
+      <div class="fh-phb"><button class="btn sm" data-f="photo-add"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Changer</button><button class="btn sm" data-f="photo-del">Retirer</button></div></div>`
+      :`<button class="fh-addph" data-f="photo-add"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span><b>Ajouter une photo</b><small>Prise avec l'appareil photo ou choisie dans la galerie</small></span></button>`}
+    <input type="file" id="fh-file" accept="image/*" capture="environment" hidden>
     <div class="fh-ref"><span class="mono">${esc(p.reference)}</span><button class="lnk" data-f="copy">Copier</button><span style="flex:1"></span>${tag(p)}</div>
     <div class="fh-stock"><div><small>En stock</small><b class="${lv}">${q}</b></div>
       <button class="qbtn out w big" data-f="dec" aria-label="Sortie de 1">−</button><button class="qbtn in w big" data-f="inc" aria-label="Entrée de 1">+</button></div>
@@ -2448,9 +2617,14 @@ function renderFiche(){
     <div class="fh-hist">${hist.length?hist.slice(0,12).map(h=>`<div class="fi"><span class="dl ${h.delta>0?"in":"out"}">${h.delta>0?"+":"−"}${Math.abs(h.delta)}</span><span class="t"><b>${esc(motifLabel(h))}${h.clientCode?" · "+esc(h.clientCode):""}</b><span>${fmtDate(h.at)} · reste ${h.qtyAfter}</span></span></div>`).join(""):`<p class="hint">Aucun mouvement enregistré pour cette pièce.</p>`}</div>
     <div class="fh-foot"><button class="btn w" data-f="edit">${EDIT_ICON} Modifier la fiche</button></div>`;
   applyWrite();
+  if(p.thumb && fullPh[p._id]===undefined && db){ fullPh[p._id]=null;
+    db.doc("photos/"+p._id).get().then(d=>{ fullPh[p._id]=(d&&d.photo)||""; const im=$("#fh-img"); if(im&&ficheId===p._id&&d&&d.photo) im.src=d.photo; }).catch(()=>{ fullPh[p._id]=""; }); }
 }
 $("#fiche").addEventListener("click",e=>{
   const b=e.target.closest("[data-f]"); if(!b) return; const p=byId(ficheId); if(!p) return; const a=b.dataset.f;
+  if(a==="photo-add"){ const f=$("#fh-file"); f.onchange=()=>{ const file=f.files[0]; f.value=""; if(file) savePiecePhoto(p,file); }; return f.click(); }
+  if(a==="photo-view") return viewPhoto(fullPh[p._id]||p.thumb, p.name);
+  if(a==="photo-del") return delPiecePhoto(p);
   if(a==="fav") toggleFav(p); else if(a==="close") closeFiche(); else if(a==="inc") askReason(p,1); else if(a==="dec") askReason(p,-1);
   else if(a==="mvt") openMvt(p); else if(a==="edit") openPiece(p);
   else if(a==="copy"){ (navigator.clipboard?navigator.clipboard.writeText(p.reference):Promise.reject()).then(()=>toast("Référence copiée."),()=>toast("Référence : "+p.reference)); }
@@ -2468,7 +2642,7 @@ function renderPal(){
   const acts=[["Nouvelle pièce","new"],["Ouvrir le comptoir","comptoir"],["Historique des mouvements","mvts"],["Inventaire Dolibarr","inv"]].filter(a=>!q||norm(a[0]).includes(q));
   $("#pal-res").innerHTML =
     `<div class="pg">${q?"Pièces trouvées":"Pièces récentes"}</div>`+
-    (hits.length?hits.map(p=>`<div class="ph" data-id="${esc(p._id)}">${badge(p.device)}
+    (hits.length?hits.map(p=>`<div class="ph" data-id="${esc(p._id)}">${pbadge(p)}
       <button type="button" class="pt" data-a="edit"><b>${esc(p.name)}</b><span><span class="mono">${esc(p.reference)}</span> · ${esc(p.device||"—")}${p.location?" · "+esc(p.location):""}</span></button>
       <button type="button" class="qbtn out w" data-a="dec" aria-label="Sortie de 1">−</button>
       <span class="pq2 ${low(p)}">${+p.quantity||0}</span>
@@ -2565,6 +2739,10 @@ const dbReady = new Promise(r=>{ if(window.stockDb) r(window.stockDb); else wind
     else renderAll();
     done();
   }, onErr);
+  db.collection("kits").onSnapshot(s=>{
+    kits=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.name).localeCompare(String(b.name),"fr"));
+    if(tab==="comptoir" && !typingInComptoir()) renderComptoir();
+  }, e=>{ kitsBlocked=true; console.warn("Kits indisponibles", e&&e.code); });
   db.collection("machines").onSnapshot(s=>{
     mPhotos={}; s.docs.forEach(d=>{ const x=d.data(); if(x&&x.name&&x.photo) mPhotos[x.name]=x.photo; });
     if(!typingInComptoir()) renderAll();

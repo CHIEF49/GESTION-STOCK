@@ -86,3 +86,13 @@ L'étoile à côté d'une pièce (liste ou fiche) la met en favori pour tout l'a
 - **Apparence** : automatique, clair ou sombre (choix propre à chaque appareil).
 - **Stock mini conseillé** : propose un stock mini d'après la consommation moyenne d'un mois (sorties des 90 derniers jours, hors corrections). On coche, on ajuste, on applique.
 - **Sauvegardes** : une copie automatique par jour est gardée sur l'appareil (7 jours). Chaque semaine, l'accueil propose de télécharger un fichier de sauvegarde complet (pièces, mouvements, photos) : c'est la vraie sauvegarde, à garder en lieu sûr. « Restaurer » remet les pièces dans l'état du fichier ou de la copie choisie.
+
+## Kits d'intervention
+
+Au comptoir, la section « Kits d'intervention » regroupe les pièces d'une intervention type (ex. « Entretien annuel KHEMA4 »). « Créer un kit » / « Gérer » : nom, pièces et quantités. Un appui sur un kit ouvre la sortie groupée : quantités ajustables pièce par pièce (les pièces en stock insuffisant sont mises à 0), motif et code client, puis « Sortir le kit ». Chaque pièce crée son mouvement, marqué « Kit … » dans l'historique. Le bouton Annuler du message annule toute la sortie.
+
+## Photos des pièces
+
+Dans la fiche d'une pièce : « Ajouter une photo » (appareil photo sur téléphone). Une vignette s'affiche dans les listes ; la photo en grand (collection `photos`) se charge à l'ouverture de la fiche, et s'agrandit au toucher.
+
+Ces deux fonctions demandent les règles `kits` et `photos` dans Firestore (voir `firestore.rules`).

@@ -4,7 +4,7 @@
 const SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
 const fail0 = msg => window.dispatchEvent(new CustomEvent("stock-error", { detail: msg }));
 let firebaseConfig, codeAccount, initializeApp, getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail,
-    getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, collection, setDoc, updateDoc, deleteDoc, onSnapshot, getDocs, query, orderBy, limit;
+    getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, collection, setDoc, updateDoc, deleteDoc, onSnapshot, getDocs, getDoc, query, orderBy, limit;
 try {
   ({ firebaseConfig, codeAccount } = await import("./config.js"));
 } catch (e) {
@@ -15,7 +15,7 @@ try {
 try {
   ({ initializeApp } = await import(SDK + "firebase-app.js"));
   ({ getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } = await import(SDK + "firebase-auth.js"));
-  ({ getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, collection, setDoc, updateDoc, deleteDoc, onSnapshot, getDocs, query, orderBy, limit } = await import(SDK + "firebase-firestore.js"));
+  ({ getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, collection, setDoc, updateDoc, deleteDoc, onSnapshot, getDocs, getDoc, query, orderBy, limit } = await import(SDK + "firebase-firestore.js"));
 } catch (e) {
   console.error(e);
   fail0("Impossible de charger Firebase (www.gstatic.com). Vérifiez la connexion internet ou un bloqueur de publicités.");
@@ -28,7 +28,7 @@ const fail = msg => window.dispatchEvent(new CustomEvent("stock-error", { detail
 function makeDb(fs){
   const ref = path => {
     const r = doc(fs, path);
-    return { set: data => setDoc(r, data), update: data => updateDoc(r, data), delete: () => deleteDoc(r) };
+    return { set: data => setDoc(r, data), update: data => updateDoc(r, data), delete: () => deleteDoc(r), get: () => getDoc(r).then(d => d.exists() ? d.data() : null) };
   };
   const coll = (name, cons) => ({
     doc: id => ref(name + "/" + id),

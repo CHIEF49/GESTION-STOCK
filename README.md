@@ -103,3 +103,11 @@ Ces deux fonctions demandent les règles `kits` et `photos` dans Firestore (voir
 - Chaque entrée ou sortie validée affiche une coche animée (rouge pour une sortie, verte pour une entrée) et fait vibrer le téléphone.
 - Une sortie de plus de 5 pièces d'un coup, ou qui met une pièce en rupture, demande une confirmation (aussi pour les kits).
 - Au comptoir, après une sortie « Maintenance/Intervention », un bandeau « Intervention en cours » garde le code client et la liste des pièces sorties. Le code reste prérempli pour les pièces suivantes ; « Terminer » le vide pour le client suivant (fin automatique après 8 h sans sortie).
+
+## Interface
+
+- **Téléphone** : glisser une pièce vers la gauche = sortie, vers la droite = entrée (le motif est demandé) ; glisser l'écran pour passer d'Accueil à Pièces, Comptoir, Machines ; menu « Plus » en tuiles ; fiche pièce en plein écran avec onglets Infos / Photo / Historique.
+- **Vue galerie** des pièces (bouton à côté des filtres), mémorisée sur l'appareil.
+- **Accueil** : graphique des entrées et sorties des 14 derniers jours (survol ou toucher pour le détail, « Voir en tableau »).
+- Chargement avec formes animées, écrans vides illustrés, photo floutée dans l'en-tête de chaque machine.
+- **Réglages › Densité** : Confortable ou Compact (par appareil).
